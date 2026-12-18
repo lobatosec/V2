@@ -1558,8 +1558,15 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
 
       <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 10px;">
+        <button type="button"
+                class="btn btn-emplavi-primary btn-block"
+                data-open-lead-form="tabela"
+                data-development="${propMeta.name}"
+                data-cta-location="modal_empreendimento_form">
+          Solicitar Tabela, Book ou Simulação
+        </button>
         <a href="${modalWaUrl}" 
-           class="btn btn-emplavi-primary btn-block" 
+           class="btn btn-wa-green btn-block" 
            target="_blank" 
            rel="noopener"
            data-development="${propMeta.name}"
@@ -1567,7 +1574,7 @@ document.addEventListener('DOMContentLoaded', () => {
            data-cta-location="modal_empreendimento"
            data-origin-code="${modalOriginCode}"
            data-action="book">
-          Solicitar Book Oficial & Tabela de Preços no WhatsApp
+          Falar Direto no WhatsApp
         </a>
         ${data.officialLink ? `
           <a href="${data.officialLink}" 

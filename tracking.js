@@ -694,8 +694,8 @@
         return;
       }
 
-      // 3. Download direto de Book PDF (Fase 1; na Fase 2 passa pelo formulário)
-      if (/\.pdf(\?.*)?$/i.test(href) && (link.classList.contains('btn-book-download-action') || link.hasAttribute('download'))) {
+      // 3. Download direto de Book PDF (ignora botões que abrem o formulário antes de liberar o PDF)
+      if (/\.pdf(\?.*)?$/i.test(href) && !link.classList.contains('btn-book-download-action') && link.hasAttribute('download')) {
         const fileName = href.split('/').pop().split('?')[0];
         trackEvent('book_download', {
           development_name: developmentName,

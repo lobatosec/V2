@@ -1472,6 +1472,28 @@
       </div>
     </section>
 
+    <!-- SOLICITAR TABELA, BOOK, SIMULAÇÃO OU VISITA (CAPTURA DE LEADS — FASE 2) -->
+    <section class="section-lead-capture" id="solicitar">
+      <div class="container">
+        <div class="si-lead-section-shell">
+          <div class="si-lead-section-aside">
+            <span class="sub-label">Atendimento Direto Emplavi</span>
+            <h2 class="main-title" id="siInlineFormHeading">Receber Tabela & Condições</h2>
+            <div class="emplavi-divider"></div>
+            <p class="si-lead-aside-desc" id="siInlineFormSubtitle">
+              Preencha seus dados para receber a tabela atualizada, liberar o Book oficial em PDF, pedir uma simulação ou agendar sua visita guiada ao Showroom Emplavi.
+            </p>
+            <ul class="si-lead-benefits">
+              <li><span>✓</span> Código exclusivo de atendimento gerado na hora</li>
+              <li><span>✓</span> Atendimento direto com Leonardo Salgueiro (Corretor Credenciado)</li>
+              <li><span>✓</span> Privacidade respeitada: dados protegidos conforme a LGPD</li>
+            </ul>
+          </div>
+          <div class="si-lead-section-form-card" id="siInlineLeadFormHost"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- SOBRE LEONARDO SALGUEIRO -->
     <section class="section-about-emplavi" id="sobre">
       <div class="container">
@@ -1508,6 +1530,12 @@
                  data-action="visita">
                 Agendar Atendimento no Showroom
               </a>
+              <button type="button"
+                      class="btn btn-outline-navy"
+                      data-open-lead-form="visita"
+                      data-cta-location="sobre_showroom_form">
+                Agendar pelo Formulário
+              </button>
             </div>
           </div>
         </div>
@@ -1543,6 +1571,8 @@
               <li><a href="#blog">Blog & Notícias</a></li>
               <li><a href="#diferenciais">A Emplavi (História)</a></li>
               <li><a href="#sobre">Sobre Leonardo</a></li>
+              <li><a href="/politica-de-privacidade">Política de Privacidade</a></li>
+              <li><a href="/termos-de-uso">Termos de Uso</a></li>
               <li><a href="#cookies" data-open-cookie-settings>Preferências de Cookies</a></li>
             </ul>
           </div>
@@ -1636,6 +1666,7 @@
 
   <!-- Scripts -->
   <script src="tracking.js"></script>
+  <script src="lead-form.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
