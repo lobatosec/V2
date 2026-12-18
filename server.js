@@ -19,13 +19,37 @@ const MIME_TYPES = {
   '.webp': 'image/webp',
   '.ico': 'image/x-icon',
   '.json': 'application/json; charset=UTF-8',
+  '.pdf': 'application/pdf',
   '.woff': 'font/woff',
   '.woff2': 'font/woff2',
   '.mp4': 'video/mp4'
 };
 
+function getLocalPublicConfig() {
+  return {
+    siteUrl: (process.env.SITE_URL || 'https://salgueiroimoveis.com').trim().replace(/\/+$/, ''),
+    gaMeasurementId: (process.env.GA_MEASUREMENT_ID || '').trim(),
+    gtmId: (process.env.GTM_ID || '').trim(),
+    metaPixelId: (process.env.META_PIXEL_ID || '').trim(),
+    debug: /^(1|true|yes|on)$/i.test(process.env.ANALYTICS_DEBUG || '')
+  };
+}
+
 const server = http.createServer(async (req, res) => {
   let safePath = decodeURIComponent(req.url.split('?')[0]);
+
+  if (safePath === '/api/public-config') {
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=UTF-8',
+      'Cache-Control': 'no-store'
+    });
+    return res.end(JSON.stringify(getLocalPublicConfig()));
+  }
+
+  if (safePath === '/health') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=UTF-8' });
+    return res.end(JSON.stringify({ status: 'ok' }));
+  }
 
   if (safePath === '/api/blog-posts') {
     try {

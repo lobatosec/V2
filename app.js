@@ -5,6 +5,31 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   const WHATSAPP_NUMBER = '5561982063039';
+  const tracker = window.SalgueiroTracking || null;
+
+  function buildTrackedWaUrl(options) {
+    if (tracker && typeof tracker.buildWhatsAppUrl === 'function') {
+      return tracker.buildWhatsAppUrl(options);
+    }
+    const dev = (options && options.developmentName) || '';
+    const msg = dev
+      ? `Olá, vim pelo site Salgueiro Imóveis e quero a tabela do ${dev}.`
+      : 'Olá, vim pelo site Salgueiro Imóveis e gostaria de atendimento.';
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  }
+
+  function getTrackedOriginCode(scope, action) {
+    if (tracker && typeof tracker.getOriginCode === 'function') {
+      return tracker.getOriginCode(scope, action);
+    }
+    return 'SI-SITE-GERAL';
+  }
+
+  function emitTrackEvent(eventName, params) {
+    if (tracker && typeof tracker.trackEvent === 'function') {
+      tracker.trackEvent(eventName, params);
+    }
+  }
 
   /* ==========================================================================
      1. DRAWER MOBILE MENU
@@ -100,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
         parking: 'Até 4 Vagas',
         description: 'Pele de vidro com controle solar, fachada imponente em granito e planta inteligente com espaços fluidos e sofisticados.',
         modalTarget: 'modal-cedros',
-        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%20Leonardo,%20gostaria%20de%20receber%20a%20apresenta%C3%A7%C3%A3o%20do%20Parque%20dos%20Cedros%20no%20Noroeste.'
+        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%2C%20vim%20pelo%20site%20Salgueiro%20Im%C3%B3veis%20%5BSI-CEDROS-TABELA%5D%20e%20quero%20a%20tabela%20do%20Parque%20dos%20Cedros.'
       },
       {
         name: 'Parque das Palmeiras',
@@ -118,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
         parking: '2 a 3 Vagas',
         description: 'Sustentabilidade com energia fotovoltaica, tomada para recarga de carro elétrico e localização premium ao lado do Parque Burle Marx.',
         modalTarget: 'modal-palmeiras',
-        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%20Leonardo,%20gostaria%20de%20receber%20a%20apresenta%C3%A7%C3%A3o%20do%20Parque%20das%20Palmeiras%20no%20Noroeste.'
+        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%2C%20vim%20pelo%20site%20Salgueiro%20Im%C3%B3veis%20%5BSI-PALMEIRAS-TABELA%5D%20e%20quero%20a%20tabela%20do%20Parque%20das%20Palmeiras.'
       },
       {
         name: 'Parque das Oliveiras',
@@ -136,7 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
         parking: 'Até 4 Vagas',
         description: 'Conceito contemporâneo em quadra nobre e arborizada. Plantas de 145 a 322 m² com alto padrão de acabamento e lazer completo.',
         modalTarget: 'modal-oliveiras',
-        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%20Leonardo,%20gostaria%20de%20receber%20a%20apresenta%C3%A7%C3%A3o%20e%20tabela%20do%20Parque%20das%20Oliveiras%20no%20Noroeste.'
+        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%2C%20vim%20pelo%20site%20Salgueiro%20Im%C3%B3veis%20%5BSI-OLIVEIRAS-TABELA%5D%20e%20quero%20a%20tabela%20do%20Parque%20das%20Oliveiras.'
       },
       {
         name: 'Parque das Castanheiras',
@@ -154,7 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
         parking: 'Até 3 Vagas',
         description: 'Ambientes amplos, funcionais e sofisticados. 3 quartos de 124 a 305 m² em uma das localizações mais privilegiadas do Noroeste.',
         modalTarget: 'modal-castanheiras',
-        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%20Leonardo,%20gostaria%20de%20receber%20a%20apresenta%C3%A7%C3%A3o%20e%20tabela%20do%20Parque%20das%20Castanheiras%20no%20Noroeste.'
+        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%2C%20vim%20pelo%20site%20Salgueiro%20Im%C3%B3veis%20%5BSI-CASTANHEIRAS-TABELA%5D%20e%20quero%20a%20tabela%20do%20Parque%20das%20Castanheiras.'
       },
       {
         name: 'Parque dos Jasmins',
@@ -172,7 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
         parking: 'Até 2 Vagas',
         description: 'Otimização inteligente de espaços e design moderno. apartamentos de até 2 quartos prontos para morar com lazer exclusivo.',
         modalTarget: 'modal-jasmins',
-        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%20Leonardo,%20gostaria%20de%20receber%20a%20apresenta%C3%A7%C3%A3o%20e%20tabela%20do%20Parque%20dos%20Jasmins%20no%20Noroeste.'
+        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%2C%20vim%20pelo%20site%20Salgueiro%20Im%C3%B3veis%20%5BSI-JASMINS-TABELA%5D%20e%20quero%20a%20tabela%20do%20Parque%20dos%20Jasmins.'
       },
       {
         name: 'Jardins Azaleias',
@@ -190,7 +215,7 @@ document.addEventListener('DOMContentLoaded', () => {
         parking: 'Até 4 Vagas',
         description: 'A felicidade além do horizonte. Plantas inteligentes de 145 a 324 m² com acabamentos de primeiro nível e vista livre permanente.',
         modalTarget: 'modal-azaleias',
-        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%20Leonardo,%20gostaria%20de%20receber%20a%20apresenta%C3%A7%C3%A3o%20e%20tabela%20do%20Jardins%20Azaleias%20no%20Noroeste.'
+        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%2C%20vim%20pelo%20site%20Salgueiro%20Im%C3%B3veis%20%5BSI-AZALEIAS-TABELA%5D%20e%20quero%20a%20tabela%20do%20Jardins%20Azaleias.'
       },
       {
         name: 'Parque das Figueiras',
@@ -208,7 +233,7 @@ document.addEventListener('DOMContentLoaded', () => {
         parking: 'Até 3 Vagas',
         description: 'Espaços fluidos, conforto térmico e acústico superior. Apartamentos de 3 quartos prontos para morar com complexo de lazer completo.',
         modalTarget: 'modal-figueiras',
-        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%20Leonardo,%20gostaria%20de%20receber%20a%20apresenta%C3%A7%C3%A3o%20e%20tabela%20do%20Parque%20das%20Figueiras%20no%20Noroeste.'
+        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%2C%20vim%20pelo%20site%20Salgueiro%20Im%C3%B3veis%20%5BSI-FIGUEIRAS-TABELA%5D%20e%20quero%20a%20tabela%20do%20Parque%20das%20Figueiras.'
       }
     ],
     noroeste_obras: [
@@ -228,7 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
         parking: '2 Vagas',
         description: 'Inspirado no jequitibá, símbolo de solidez e longevidade. plantas inteligentes de 2 quartos, lazer completo na cobertura e acabamento de alto nível.',
         modalTarget: 'modal-jequitibas',
-        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%20Leonardo,%20gostaria%20de%20receber%20a%20apresenta%C3%A7%C3%A3o%20e%20tabela%20do%20Parque%20dos%20Jequitib%C3%A1s%20no%20Noroeste.'
+        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%2C%20vim%20pelo%20site%20Salgueiro%20Im%C3%B3veis%20%5BSI-JEQUITIBAS-TABELA%5D%20e%20quero%20a%20tabela%20do%20Parque%20dos%20Jequitib%C3%A1s.'
       },
       {
         name: 'Parque dos Buritis',
@@ -246,7 +271,7 @@ document.addEventListener('DOMContentLoaded', () => {
         parking: 'Até 5 Vagas',
         description: 'A evolução do alto padrão no Noroeste. 4 quartos premium de 212 a 456 m² com vista eterna para o Parque Burle Marx e lazer cinematográfico.',
         modalTarget: 'modal-buritis',
-        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%20Leonardo,%20gostaria%20de%20receber%20a%20apresenta%C3%A7%C3%A3o%20e%20tabela%20do%20Parque%20dos%20Buritis%20no%20Noroeste.'
+        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%2C%20vim%20pelo%20site%20Salgueiro%20Im%C3%B3veis%20%5BSI-BURITIS-TABELA%5D%20e%20quero%20a%20tabela%20do%20Parque%20dos%20Buritis.'
       }
     ],
     guara: [
@@ -267,7 +292,7 @@ document.addEventListener('DOMContentLoaded', () => {
         parking: '2 a 3 Vagas',
         description: 'O consagrado padrão de qualidade Emplavi no Guará. Complexo aquático, segurança 24h e altíssimo potencial de valorização.',
         modalTarget: 'modal-guara',
-        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%20Leonardo,%20gostaria%20de%20receber%20a%20tabela%20do%20Ilha%20Bella%20no%20Guar%C3%A1.'
+        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%2C%20vim%20pelo%20site%20Salgueiro%20Im%C3%B3veis%20%5BSI-ILHABELLA-TABELA%5D%20e%20quero%20a%20tabela%20do%20Ilha%20Bella.'
       },
       {
         name: 'Horizon',
@@ -286,7 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
         parking: '2 Vagas',
         description: 'O novo alto padrão de qualidade Emplavi no Guará. Lazer clube completo, plantas amplas e altíssimo potencial de valorização.',
         modalTarget: 'modal-horizon',
-        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%20Leonardo,%20gostaria%20de%20receber%20a%20apresenta%C3%A7%C3%A3o%20e%20tabela%20do%20Horizon%20no%20Guar%C3%A1.'
+        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%2C%20vim%20pelo%20site%20Salgueiro%20Im%C3%B3veis%20%5BSI-HORIZON-TABELA%5D%20e%20quero%20a%20tabela%20do%20Horizon.'
       }
     ],
     sudoeste_prontos: [
@@ -306,7 +331,7 @@ document.addEventListener('DOMContentLoaded', () => {
         parking: 'Até 4 Vagas',
         description: 'O ápice do requinte na nova Quadra 500. Fachada em granito nobre insertado, lazer com piscina aquecida e privacidade absoluta.',
         modalTarget: 'modal-topazio',
-        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%20Leonardo,%20gostaria%20de%20receber%20a%20apresenta%C3%A7%C3%A3o%20e%20tabela%20do%20Residencial%20Top%C3%A1zio%20na%20Quadra%20500.'
+        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%2C%20vim%20pelo%20site%20Salgueiro%20Im%C3%B3veis%20%5BSI-TOPAZIO-TABELA%5D%20e%20quero%20a%20tabela%20do%20Residencial%20Top%C3%A1zio.'
       },
       {
         name: 'Residencial Safira',
@@ -324,7 +349,7 @@ document.addEventListener('DOMContentLoaded', () => {
         parking: '4 Vagas',
         description: 'Preciosidade em cada detalhe na SQSW 500 Bloco Q. Plantas de 175 a 393 m², vista livre exuberante e arquitetura arrojada pronta para morar.',
         modalTarget: 'modal-safira',
-        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%20Leonardo,%20gostaria%20de%20receber%20a%20apresenta%C3%A7%C3%A3o%20e%20tabela%20do%20Residencial%20Safira%20na%20Quadra%20500.'
+        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%2C%20vim%20pelo%20site%20Salgueiro%20Im%C3%B3veis%20%5BSI-SAFIRA-TABELA%5D%20e%20quero%20a%20tabela%20do%20Residencial%20Safira.'
       },
       {
         name: 'Residencial Turmalina',
@@ -342,7 +367,7 @@ document.addEventListener('DOMContentLoaded', () => {
         parking: 'Até 5 Vagas',
         description: 'O ápice da elegância e sofisticação na SQSW 500 Bloco P. Plantas de 238 a 518 m² com vista permanente e lazer incomparável pronto para morar.',
         modalTarget: 'modal-turmalina',
-        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%20Leonardo,%20gostaria%20de%20receber%20a%20apresenta%C3%A7%C3%A3o%20e%20tabela%20do%20Residencial%20Turmalina%20na%20Quadra%20500.'
+        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%2C%20vim%20pelo%20site%20Salgueiro%20Im%C3%B3veis%20%5BSI-TURMALINA-TABELA%5D%20e%20quero%20a%20tabela%20do%20Residencial%20Turmalina.'
       }
     ],
     sudoeste_novos: [
@@ -362,7 +387,7 @@ document.addEventListener('DOMContentLoaded', () => {
         parking: 'Até 2 Vagas',
         description: 'Ambientes amplos e confortáveis com acabamentos de primeiro nível. Complexo de lazer refinado para sua família viver o melhor de Brasília.',
         modalTarget: 'modal-ametista',
-        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%20Leonardo,%20gostaria%20de%20receber%20a%20apresenta%C3%A7%C3%A3o%20e%20tabela%20do%20Residencial%20Ametista.'
+        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%2C%20vim%20pelo%20site%20Salgueiro%20Im%C3%B3veis%20%5BSI-AMETISTA-TABELA%5D%20e%20quero%20a%20tabela%20do%20Residencial%20Ametista.'
       },
       {
         name: 'Residencial Âmbar',
@@ -380,7 +405,7 @@ document.addEventListener('DOMContentLoaded', () => {
         parking: '4 Vagas',
         description: 'Design contemporâneo e sofisticação na Quadra 500. plantas inteligentes com até 3 quartos, acabamento nobre e infraestrutura completa de lazer.',
         modalTarget: 'modal-ambar',
-        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%20Leonardo,%20gostaria%20de%20receber%20a%20apresenta%C3%A7%C3%A3o%20e%20tabela%20do%20Residencial%20%C3%82mbar%20na%20Quadra%20500.'
+        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%2C%20vim%20pelo%20site%20Salgueiro%20Im%C3%B3veis%20%5BSI-AMBAR-TABELA%5D%20e%20quero%20a%20tabela%20do%20Residencial%20%C3%82mbar.'
       },
       {
         name: 'Residencial Rubi',
@@ -398,7 +423,7 @@ document.addEventListener('DOMContentLoaded', () => {
         parking: '4 Vagas',
         description: 'Exclusividade absoluta na Quadra 500 do Sudoeste. apartamentos com 4 quartos de 239 a 505 m², vista livre permanente e lazer de resort.',
         modalTarget: 'modal-rubi',
-        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%20Leonardo,%20gostaria%20de%20receber%20a%20apresenta%C3%A7%C3%A3o%20e%20tabela%20do%20Residencial%20Rubi%20na%20Quadra%20500.'
+        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%2C%20vim%20pelo%20site%20Salgueiro%20Im%C3%B3veis%20%5BSI-RUBI-TABELA%5D%20e%20quero%20a%20tabela%20do%20Residencial%20Rubi.'
       },
       {
         name: 'Residencial Diamante',
@@ -416,7 +441,7 @@ document.addEventListener('DOMContentLoaded', () => {
         parking: '4 Vagas',
         description: 'O ápice da sofisticação e imponência em Brasília. mansões suspensas com até 5 quartos de 343 a 796 m², privacidade absoluta e acabamento impecável.',
         modalTarget: 'modal-diamante',
-        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%20Leonardo,%20gostaria%20de%20receber%20a%20apresenta%C3%A7%C3%A3o%20e%20tabela%20do%20Residencial%20Diamante%20na%20Quadra%20500.'
+        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%2C%20vim%20pelo%20site%20Salgueiro%20Im%C3%B3veis%20%5BSI-DIAMANTE-TABELA%5D%20e%20quero%20a%20tabela%20do%20Residencial%20Diamante.'
       },
       {
         name: 'Residencial Esmeralda',
@@ -434,7 +459,7 @@ document.addEventListener('DOMContentLoaded', () => {
         parking: 'Até 5 Vagas',
         description: 'Preciosidade em cada detalhe na Quadra 500. Plantas de 210 a 628 m² em frente ao Parque das Sucupiras com acabamentos nobres e vista livre eterna.',
         modalTarget: 'modal-esmeralda',
-        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%20Leonardo,%20gostaria%20de%20receber%20a%20apresenta%C3%A7%C3%A3o%20e%20tabela%20do%20Residencial%20Esmeralda%20na%20Quadra%20500.'
+        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%2C%20vim%20pelo%20site%20Salgueiro%20Im%C3%B3veis%20%5BSI-ESMERALDA-TABELA%5D%20e%20quero%20a%20tabela%20do%20Residencial%20Esmeralda.'
       },
       {
         name: 'Residencial Ágata',
@@ -452,7 +477,7 @@ document.addEventListener('DOMContentLoaded', () => {
         parking: '2 Vagas',
         description: 'Sofisticação e modernidade na nova Quadra 500 do Sudoeste. Plantas inteligentes de 2 quartos de 76 a 89 m², acabamento de alto padrão e infraestrutura completa de lazer.',
         modalTarget: 'modal-agata',
-        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%20Leonardo,%20gostaria%20de%20receber%20a%20apresenta%C3%A7%C3%A3o%20e%20tabela%20do%20Residencial%20%C3%81gata%20na%20Quadra%20500.'
+        waHref: 'https://wa.me/5561982063039?text=Ol%C3%A1%2C%20vim%20pelo%20site%20Salgueiro%20Im%C3%B3veis%20%5BSI-AGATA-TABELA%5D%20e%20quero%20a%20tabela%20do%20Residencial%20%C3%81gata.'
       }
     ]
   };
@@ -507,7 +532,15 @@ document.addEventListener('DOMContentLoaded', () => {
       if (specParkingEl) specParkingEl.textContent = item.parking;
       if (descEl) descEl.textContent = item.description;
       if (detailsBtn) detailsBtn.setAttribute('data-modal-target', item.modalTarget);
-      if (waBtn) waBtn.setAttribute('href', item.waHref);
+      if (waBtn) {
+        const originCode = getTrackedOriginCode(item.name, 'tabela');
+        waBtn.setAttribute('href', item.waHref);
+        waBtn.setAttribute('data-development', item.name);
+        waBtn.setAttribute('data-region', item.region);
+        waBtn.setAttribute('data-cta-location', 'card_empreendimento');
+        waBtn.setAttribute('data-origin-code', originCode);
+        waBtn.setAttribute('data-action', 'tabela');
+      }
     }
 
     function goToSlide(index, smooth = true) {
@@ -517,7 +550,15 @@ document.addEventListener('DOMContentLoaded', () => {
         left: targetIndex * slideWidth,
         behavior: smooth ? 'smooth' : 'auto'
       });
+      const changed = targetIndex !== currentIndex;
       updatePropCardUI(targetIndex);
+      if (changed && items[targetIndex]) {
+        emitTrackEvent('view_development', {
+          development_name: items[targetIndex].name,
+          region: items[targetIndex].region,
+          cta_location: 'carrossel_vitrine'
+        });
+      }
     }
 
     let scrollTimer = null;
@@ -661,7 +702,15 @@ document.addEventListener('DOMContentLoaded', () => {
               <button type="button" class="btn btn-outline-navy btn-card-details" data-modal-target="${prop.modalTarget}">
                 Ver Detalhes
               </button>
-              <a href="${prop.waHref}" class="btn btn-emplavi-primary btn-card-wa" target="_blank" rel="noopener">
+              <a href="${prop.waHref}"
+                 class="btn btn-emplavi-primary btn-card-wa"
+                 target="_blank"
+                 rel="noopener"
+                 data-development="${prop.name}"
+                 data-region="${prop.region}"
+                 data-cta-location="card_empreendimento_filtrado"
+                 data-origin-code="${getTrackedOriginCode(prop.name, 'tabela')}"
+                 data-action="tabela">
                 Tabela & Fotos
               </a>
             </div>
@@ -1446,9 +1495,42 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  function getPropertyMetaByModalId(targetId, fallbackData) {
+    const allLists = Object.values(groupedPropertiesConfig);
+    for (const list of allLists) {
+      const found = list.find(item => item.modalTarget === targetId);
+      if (found) {
+        return { name: found.name, region: found.region };
+      }
+    }
+    const rawTitle = (fallbackData && fallbackData.title) || '';
+    const parts = rawTitle.split('·').map(s => s.trim());
+    const name = parts[0] || rawTitle;
+    let region = '';
+    if (/sudoeste|quadra 500/i.test(rawTitle)) region = 'Quadra 500 · Sudoeste';
+    else if (/noroeste/i.test(rawTitle)) region = 'Noroeste';
+    else if (/guar[aá]/i.test(rawTitle)) region = 'Guará';
+    return { name, region };
+  }
+
   function openPropertyModal(targetId) {
     const data = propertyDetailsData[targetId];
     if (!data || !modalDynamicBody) return;
+
+    const propMeta = getPropertyMetaByModalId(targetId, data);
+    const modalOriginCode = getTrackedOriginCode(propMeta.name, 'book');
+    const modalWaUrl = buildTrackedWaUrl({
+      developmentName: propMeta.name,
+      region: propMeta.region,
+      action: 'book',
+      originCode: modalOriginCode
+    });
+
+    emitTrackEvent('view_development', {
+      development_name: propMeta.name,
+      region: propMeta.region,
+      cta_location: 'modal_detalhes'
+    });
 
     modalDynamicBody.innerHTML = `
       <img src="${data.image}" alt="${data.title}" class="modal-hero-img">
@@ -1476,10 +1558,15 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
 
       <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 10px;">
-        <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(data.whatsappMsg)}" 
+        <a href="${modalWaUrl}" 
            class="btn btn-emplavi-primary btn-block" 
            target="_blank" 
-           rel="noopener">
+           rel="noopener"
+           data-development="${propMeta.name}"
+           data-region="${propMeta.region}"
+           data-cta-location="modal_empreendimento"
+           data-origin-code="${modalOriginCode}"
+           data-action="book">
           Solicitar Book Oficial & Tabela de Preços no WhatsApp
         </a>
         ${data.officialLink ? `
@@ -1487,6 +1574,9 @@ document.addEventListener('DOMContentLoaded', () => {
              class="btn btn-outline-navy btn-block" 
              target="_blank" 
              rel="noopener"
+             data-development="${propMeta.name}"
+             data-region="${propMeta.region}"
+             data-cta-location="modal_link_oficial_emplavi"
              style="display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700;">
             <span>Ver mais detalhes do Empreendimento</span>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
@@ -1508,8 +1598,15 @@ document.addEventListener('DOMContentLoaded', () => {
       ? `<img src="${data.image}" alt="${data.title}" class="modal-hero-img">`
       : '';
     const externalLinkHtml = data.link
-      ? `<a href="${data.link}" target="_blank" rel="noopener" class="btn btn-emplavi-secondary btn-block" style="margin-bottom: 10px;">Ler matéria completa no Blog Emplavi »</a>`
+      ? `<a href="${data.link}" target="_blank" rel="noopener" data-cta-location="modal_blog_emplavi" class="btn btn-emplavi-secondary btn-block" style="margin-bottom: 10px;">Ler matéria completa no Blog Emplavi »</a>`
       : '';
+    const blogOriginCode = 'SI-BLOG-GERAL';
+    const blogWaUrl = buildTrackedWaUrl({
+      scope: 'BLOG',
+      action: 'geral',
+      originCode: blogOriginCode,
+      customBody: `após ler o artigo "${data.title}" e gostaria de atendimento.`
+    });
 
     modalDynamicBody.innerHTML = `
       ${imageHtml}
@@ -1522,10 +1619,13 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
       <div>
         ${externalLinkHtml}
-        <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Olá Leonardo, li o artigo "' + data.title + '" no seu site e gostaria de conversar.')}" 
+        <a href="${blogWaUrl}" 
            class="btn btn-emplavi-primary btn-block" 
            target="_blank" 
-           rel="noopener">
+           rel="noopener"
+           data-cta-location="modal_blog_whatsapp"
+           data-origin-code="${blogOriginCode}"
+           data-action="geral">
           Falar com Leonardo Salgueiro no WhatsApp
         </a>
       </div>
@@ -1745,20 +1845,45 @@ document.addEventListener('DOMContentLoaded', () => {
         const val = selectedOption.value;
         const size = selectedOption.getAttribute('data-size') || '';
         const textSpan = btn.querySelector('.btn-download-text');
+        const optionLabel = (selectedOption.textContent || '').split('·')[0].trim();
+        const regionName = select.id.includes('noroeste')
+          ? 'Noroeste'
+          : (select.id.includes('sudoeste') ? 'Quadra 500 · Sudoeste' : 'Guará');
 
         if (val.startsWith('wa:')) {
-          const propName = val.replace('wa:', '');
+          const propName = val.replace('wa:', '').trim();
+          const originCode = getTrackedOriginCode(propName, 'book');
           btn.classList.add('wa-mode');
           btn.removeAttribute('download');
-          btn.href = `https://wa.me/5561982063039?text=Ol%C3%A1%20Leonardo,%20gostaria%20de%20receber%20o%20Book%20em%20PDF%20do%20${encodeURIComponent(propName)}%20no%20Guar%C3%A1.`;
+          btn.href = buildTrackedWaUrl({
+            developmentName: propName,
+            region: regionName,
+            action: 'book',
+            originCode
+          });
+          btn.setAttribute('data-development', propName);
+          btn.setAttribute('data-region', regionName);
+          btn.setAttribute('data-cta-location', 'workshop_book_guara_selector');
+          btn.setAttribute('data-origin-code', originCode);
+          btn.setAttribute('data-action', 'book');
           if (textSpan) {
             textSpan.textContent = `Solicitar Book no WhatsApp (${propName})`;
           }
         } else {
+          const devName = optionLabel
+            .toLowerCase()
+            .replace(/(^|\s)\S/g, (l) => l.toUpperCase())
+            .replace(/\b(Dos|Das|Do|Da|De)\b/g, (m) => m.toLowerCase());
+          const originCode = getTrackedOriginCode(devName, 'book');
           btn.classList.remove('wa-mode');
           btn.href = val;
           const fileName = val.split('/').pop();
           btn.setAttribute('download', fileName);
+          btn.setAttribute('data-development', devName);
+          btn.setAttribute('data-region', regionName);
+          btn.setAttribute('data-cta-location', 'workshop_book_download');
+          btn.setAttribute('data-origin-code', originCode);
+          btn.setAttribute('data-action', 'book');
           if (textSpan) {
             textSpan.textContent = size ? `Baixar Book em PDF (${size})` : 'Baixar Book em PDF';
           }
