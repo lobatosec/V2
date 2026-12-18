@@ -9,6 +9,15 @@ from typing import Any, Callable, Dict, Optional
 
 from flask import Blueprint, Response, jsonify, make_response, request
 
+from crm_import_service import (
+    TARGET_IMPORT_FIELDS,
+    commit_import_to_supabase,
+    export_leads_to_csv,
+    export_sales_to_csv,
+    parse_uploaded_file,
+    reconcile_import_rows,
+    suggest_column_mapping,
+)
 from crm_service import (
     ALLOWED_DISPUTE_STATUSES,
     ALLOWED_PAYMENT_STATUSES,
@@ -688,3 +697,104 @@ def api_admin_update_user(user: Dict[str, Any], target_id: str):
     if isinstance(updated, dict):
         updated.pop('password_hash', None)
     return jsonify({'ok': True, 'user': updated})
+
+
+# ============================================================================
+# FASE 5 — IMPORTAÇÃO CSV/XLSX COM PRÉ-VISUALIZAÇÃO & EXPORTAÇÃO CSV
+# ============================================================================
+@admin_bp.route('/api/admin/import/preview', methods=['POST'])
+@require_admin()
+def api_admin_import_preview(user: Dict[str, Any]):
+    uploaded = request.files.get('file')
+    if not uploaded or not uploaded.filename:
+        return jsonify({'ok': False, 'error': 'Selecione um arquivo .csv ou .xlsx para pré-visualizar.'}), 422
+
+    raw_bytes = uploaded.read()
+    try:
+        action_type, headers, rows = parse_uploaded_file(uploaded.filename, raw_bytes)
+    except ValueError as exc:
+        return jsonify({'ok': False, 'error': str(exc)}), 422
+
+    if not headers or not rows:
+        return jsonify({'ok': False, 'error': 'O arquivo não contém linhas de dados após o cabeçalho.'}), 422
+
+    suggested = suggest_column_mapping(headers)
+    client = SupabaseAdminClient()
+    existing_leads = []
+    if client.is_configured:
+        _, existing_leads, _ = client.select('leads', {'order': 'created_at.desc', 'limit': '3000'})
+
+    dry_run = reconcile_import_rows(rows, suggested, existing_leads)
+    resp = jsonify({
+        'ok': True,
+        'filename': uploaded.filename,
+        'action_type': action_type,
+        'headers': headers,
+        'target_fields': [{'key': k, 'label': lbl} for k, lbl in TARGET_IMPORT_FIELDS],
+        'suggested_mapping': suggested,
+        'total_rows': len(rows),
+        'preview_rows': rows[:10],
+        'all_rows': rows,
+        'dry_run_summary': dry_run['summary'],
+    })
+    resp.headers['Cache-Control'] = 'no-store'
+    return resp
+
+
+@admin_bp.route('/api/admin/import/commit', methods=['POST'])
+@require_admin()
+def api_admin_import_commit(user: Dict[str, Any]):
+    client = SupabaseAdminClient()
+    if not client.is_configured:
+        return jsonify({'ok': False, 'error': 'Supabase não configurado.'}), 503
+
+    payload = request.get_json(silent=True) or {}
+    rows = payload.get('rows')
+    mapping = payload.get('mapping')
+    action_type = payload.get('action_type') if payload.get('action_type') in {'csv_import', 'xlsx_import'} else 'csv_import'
+
+    if not isinstance(rows, list) or not rows or not isinstance(mapping, dict):
+        return jsonify({'ok': False, 'error': 'Envie os dados e o mapeamento de colunas para confirmar a importação.'}), 422
+
+    _, existing_leads, _ = client.select('leads', {'order': 'created_at.desc', 'limit': '3000'})
+    reconciled = reconcile_import_rows(rows, mapping, existing_leads)
+    report = commit_import_to_supabase(client, reconciled, user['name'], action_type)
+
+    resp = jsonify({'ok': True, 'report': report})
+    resp.headers['Cache-Control'] = 'no-store'
+    return resp
+
+
+@admin_bp.route('/api/admin/export/leads.csv', methods=['GET'])
+@require_admin()
+def api_admin_export_leads_csv(user: Dict[str, Any]):
+    client = SupabaseAdminClient()
+    if not client.is_configured:
+        return jsonify({'ok': False, 'error': 'Supabase não configurado.'}), 503
+
+    _, leads, _ = client.select('leads', {'order': 'created_at.desc', 'limit': '5000'})
+    only_site = (request.args.get('only_site') or '').strip() in {'1', 'true', 'yes'}
+    if only_site:
+        leads = [l for l in leads if l.get('origem') == 'site_salgueiro']
+
+    csv_text = export_leads_to_csv(leads)
+    fname = 'salgueiro-leads-site.csv' if only_site else 'salgueiro-leads-todos.csv'
+    resp = Response(csv_text, mimetype='text/csv; charset=utf-8')
+    resp.headers['Content-Disposition'] = f'attachment; filename="{fname}"'
+    resp.headers['Cache-Control'] = 'private, no-store'
+    return resp
+
+
+@admin_bp.route('/api/admin/export/sales.csv', methods=['GET'])
+@require_admin()
+def api_admin_export_sales_csv(user: Dict[str, Any]):
+    client = SupabaseAdminClient()
+    if not client.is_configured:
+        return jsonify({'ok': False, 'error': 'Supabase não configurado.'}), 503
+
+    _, sales, _ = client.select('sales', {'order': 'sale_date.desc,created_at.desc', 'limit': '2000'})
+    csv_text = export_sales_to_csv(sales)
+    resp = Response(csv_text, mimetype='text/csv; charset=utf-8')
+    resp.headers['Content-Disposition'] = 'attachment; filename="salgueiro-vendas-participacao.csv"'
+    resp.headers['Cache-Control'] = 'private, no-store'
+    return resp

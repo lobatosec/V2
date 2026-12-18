@@ -58,6 +58,7 @@
       <button type="button" class="admin-tab active" data-tab="dashboard">Dashboard</button>
       <button type="button" class="admin-tab" data-tab="leads">Leads & Pipeline</button>
       <button type="button" class="admin-tab" data-tab="sales">Vendas & Participação (5%)</button>
+      <button type="button" class="admin-tab" data-tab="sync">Importar & Rotina</button>
       <button type="button" class="admin-tab" data-tab="alerts">Alertas <span id="tabAlertCount" class="alert-pill-count">0</span></button>
       <button type="button" class="admin-tab" data-tab="terms">Termos da Parceria</button>
       <button type="button" class="admin-tab" data-tab="users" id="tabBtnUsers" hidden>Usuários</button>
@@ -109,7 +110,11 @@
               <h2>Leads & Pipeline Comercial</h2>
               <p class="muted-text">A origem do site e o código do lead nunca podem ser apagados; todas as alterações ficam registradas em auditoria.</p>
             </div>
-            <button type="button" class="abtn abtn-primary" id="btnNewLead">+ Novo Lead Manual</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="/api/admin/export/leads.csv?only_site=1" class="abtn abtn-outline abtn-sm">Exportar Leads do Site (CSV)</a>
+              <a href="/api/admin/export/leads.csv" class="abtn abtn-outline abtn-sm">Exportar Todos (CSV)</a>
+              <button type="button" class="abtn abtn-primary" id="btnNewLead">+ Novo Lead Manual</button>
+            </div>
           </div>
 
           <form id="leadsFilterForm" class="filters-grid">
@@ -170,9 +175,71 @@
               <h2>Vendas Originadas & Memória de Cálculo (5% da Comissão)</h2>
               <p class="muted-text">A participação é calculada automaticamente sobre a <strong>comissão recebida pelo corretor</strong> (não sobre o valor do imóvel), respeitando a regra vigente na data em que o lead nasceu.</p>
             </div>
-            <button type="button" class="abtn abtn-primary" id="btnOpenNewSale">+ Registrar Venda</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="/api/admin/export/sales.csv" class="abtn abtn-outline abtn-sm">Exportar Vendas & 5% (CSV)</a>
+              <button type="button" class="abtn abtn-primary" id="btnOpenNewSale">+ Registrar Venda</button>
+            </div>
           </div>
           <div id="salesListContainer"></div>
+        </div>
+      </section>
+
+      <!-- ABA 3.5: IMPORTAR CRM DA EMPRESA & ROTINA RÁPIDA (FASE 5) -->
+      <section class="admin-panel" data-panel="sync" hidden>
+        <div id="lastSyncStatusBox" class="info-notice-box"></div>
+
+        <div class="dash-two-col">
+          <!-- Atualização manual rápida -->
+          <div class="admin-card">
+            <h2>Atualização Manual Rápida (5 minutos)</h2>
+            <p class="muted-text">Busque pelo telefone, nome ou código para atualizar status e próxima ação em segundos.</p>
+            <div class="af-field" style="margin:12px 0;">
+              <input type="search" id="quickUpdateSearch" placeholder="Digite nome, telefone ou SI-...">
+            </div>
+            <div id="quickUpdateList"></div>
+          </div>
+
+          <!-- Checklist operacional do corretor -->
+          <div class="admin-card">
+            <h2>Checklist do Corretor (CRM Espelho)</h2>
+            <div style="margin-bottom:16px;">
+              <strong style="color:#162438;">Rotina Diária (5 minutos)</strong>
+              <ul style="margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.7;">
+                <li>Responder todos os novos leads em até <strong>1 hora útil</strong>.</li>
+                <li>Mudar a etapa dos clientes atendidos hoje na atualização rápida ao lado.</li>
+                <li>Conferir na aba <strong>Alertas</strong> se há alguma próxima ação vencida.</li>
+              </ul>
+            </div>
+            <div style="margin-bottom:16px;">
+              <strong style="color:#162438;">Reconciliação Semanal Completa</strong>
+              <ul style="margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.7;">
+                <li>Exportar o relatório autorizado (<strong>CSV ou XLSX</strong>) do CRM da empresa.</li>
+                <li>Importar no bloco abaixo, conferir o mapeamento de colunas e revisar eventuais conflitos.</li>
+                <li>Conferir leads em <em>Visita</em> ou <em>Proposta</em> e registrar na aba <strong>Vendas</strong> qualquer negócio fechado.</li>
+              </ul>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="/api/admin/export/leads.csv?only_site=1" class="abtn abtn-outline abtn-sm">Exportar Leads do Site (CSV)</a>
+              <a href="/api/admin/export/sales.csv" class="abtn abtn-outline abtn-sm">Exportar Vendas & 5% (CSV)</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Importação CSV / XLSX -->
+        <div class="admin-card">
+          <h2>Importar CSV ou XLSX do CRM da Empresa</h2>
+          <p class="muted-text">
+            Regra de deduplicação: <strong>1) ID CRM empresa → 2) Telefone normalizado → 3) E-mail</strong>.
+            Leads nascidos no site preservam origem, código e data original. Novos leads vindos do CRM da empresa entram como <em>"CRM empresa/sem origem comprovada"</em> e não contam automaticamente para a participação de 5%.
+          </p>
+
+          <form id="importUploadForm" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px;">
+            <input type="file" id="importFileInput" accept=".csv,.xlsx" required>
+            <button type="submit" class="abtn abtn-primary">1. Pré-visualizar & Mapear Colunas</button>
+          </form>
+
+          <div id="importPreviewArea" style="margin-top:18px;" hidden></div>
+          <div id="importReportArea" style="margin-top:18px;" hidden></div>
         </div>
       </section>
 

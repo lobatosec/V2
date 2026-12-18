@@ -57,8 +57,9 @@ ALLOWED_PUBLIC_EXTENSIONS = {
 }
 ALLOWED_PUBLIC_JSON_FILES = {'blog-posts.json'}
 BLOCKED_PUBLIC_FILES = {
-    'app.py', 'lead_service.py', 'seo_pages.py', 'crm_service.py', 'admin_routes.py',
-    'admin.html', 'server.js', 'update_blog.js',
+    'app.py', 'lead_service.py', 'seo_pages.py', 'crm_service.py',
+    'crm_import_service.py', 'admin_routes.py', 'admin.html',
+    'server.js', 'update_blog.js',
     'requirements.txt', 'package.json', 'package-lock.json'
 }
 BLOCKED_PUBLIC_DIRS = {'supabase', 'templates', '__pycache__', 'books', 'data'}

@@ -10,7 +10,8 @@
     leads: [],
     sales: [],
     termsData: null,
-    users: []
+    users: [],
+    importPreview: null
   };
 
   const STAGES = [
@@ -101,6 +102,7 @@
     if (tabName === 'dashboard') loadDashboard();
     if (tabName === 'leads') loadLeads();
     if (tabName === 'sales') loadSales();
+    if (tabName === 'sync') loadSyncTab();
     if (tabName === 'alerts') loadDashboard();
     if (tabName === 'terms') loadTerms();
     if (tabName === 'users' && state.user?.role === 'proprietario') loadUsers();
@@ -749,6 +751,171 @@
   }
 
   /* ========================================================================
+     FASE 5 — IMPORTAÇÃO CSV/XLSX & ATUALIZAÇÃO MANUAL RÁPIDA
+     ======================================================================== */
+  async function loadSyncTab() {
+    try {
+      const [dashRes, leadsRes] = await Promise.all([
+        state.dashboard ? Promise.resolve({ dashboard: state.dashboard }) : api('/api/admin/dashboard'),
+        api('/api/admin/leads')
+      ]);
+      state.dashboard = dashRes.dashboard;
+      state.leads = leadsRes.leads || [];
+
+      const lastSync = state.dashboard.last_sync;
+      const box = document.getElementById('lastSyncStatusBox');
+      if (lastSync) {
+        const diffDays = Math.floor((Date.now() - new Date(lastSync.created_at).getTime()) / (86400000));
+        box.innerHTML = `<strong>Última atualização / importação do CRM espelho:</strong> ${fmtDateTime(lastSync.created_at)} por <strong>${esc(lastSync.user_name)}</strong> (${esc(lastSync.summary)})${diffDays >= 7 ? ' — <span style="color:#b42318;font-weight:800;">Atenção: mais de 7 dias sem atualização!</span>' : ''}`;
+      } else {
+        box.innerHTML = '<strong>CRM espelho:</strong> nenhuma atualização ou importação registrada ainda.';
+      }
+      renderQuickUpdateList('');
+    } catch (err) {
+      showBanner(err.message, true);
+    }
+  }
+
+  function renderQuickUpdateList(query) {
+    const q = (query || '').trim().toLowerCase();
+    const listEl = document.getElementById('quickUpdateList');
+    if (!listEl) return;
+
+    const matches = state.leads.filter((l) => {
+      if (!q) return true;
+      return `${l.nome} ${l.whatsapp_display} ${l.whatsapp_normalized} ${l.lead_code} ${l.empreendimento}`.toLowerCase().includes(q);
+    }).slice(0, 8);
+
+    if (!matches.length) {
+      listEl.innerHTML = '<p class="muted-text">Nenhum lead encontrado.</p>';
+      return;
+    }
+
+    listEl.innerHTML = matches.map((l) => `
+      <div class="history-item" style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <strong>${esc(l.nome)} <span class="muted-text">(${esc(l.lead_code)} · ${esc(l.whatsapp_display)})</span></strong>
+          <span class="muted-text">${esc(l.empreendimento)}</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center;">
+          <select class="quick-stage-sel" data-lead-id="${esc(l.id)}" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px;">
+            ${STAGES.map((s) => `<option value="${esc(s)}" ${s === l.status ? 'selected' : ''}>${esc(s)}</option>`).join('')}
+          </select>
+          <input type="text" class="quick-next-inp" data-lead-id="${esc(l.id)}" value="${esc(l.proxima_acao || '')}" placeholder="Próxima ação..." style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px;">
+          <button type="button" class="abtn abtn-sm abtn-primary" data-quick-save="${esc(l.id)}">Salvar</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderImportPreview(preview) {
+    state.importPreview = preview;
+    const area = document.getElementById('importPreviewArea');
+    const reportArea = document.getElementById('importReportArea');
+    if (reportArea) reportArea.hidden = true;
+
+    const headerOpts = (selectedCol) => [
+      '<option value="">— Ignorar / Não existe na planilha —</option>',
+      ...preview.headers.map((h) => `<option value="${esc(h)}" ${h === selectedCol ? 'selected' : ''}>${esc(h)}</option>`)
+    ].join('');
+
+    const mappingFieldsHtml = preview.target_fields.map((tf) => `
+      <div class="af-field">
+        <label>${esc(tf.label)}</label>
+        <select data-map-target="${esc(tf.key)}">
+          ${headerOpts(preview.suggested_mapping[tf.key] || '')}
+        </select>
+      </div>
+    `).join('');
+
+    const sampleCols = preview.headers.slice(0, 6);
+    const sampleRowsHtml = preview.preview_rows.slice(0, 5).map((r) => `
+      <tr>${sampleCols.map((c) => `<td>${esc(r[c] || '')}</td>`).join('')}</tr>
+    `).join('');
+
+    const dry = preview.dry_run_summary || {};
+    area.innerHTML = `
+      <div class="info-notice-box">
+        <strong>Arquivo analisado:</strong> ${esc(preview.filename)} (${preview.total_rows} linhas) ·
+        Prévia com mapeamento sugerido: <strong>${dry.novos || 0} novos</strong>,
+        <strong>${dry.atualizados || 0} atualizados</strong> (${dry.atualizados_do_site || 0} do site),
+        <strong>${dry.duplicados || 0} duplicados</strong>,
+        <strong>${dry.conflitos || 0} conflitos</strong>,
+        <strong>${dry.erros || 0} erros</strong>.
+      </div>
+      <h3 style="margin:12px 0 10px;font-size:16px;color:#162438;">2. Confirme ou ajuste o mapeamento das colunas</h3>
+      <div class="two-col-form" id="importMappingGrid">${mappingFieldsHtml}</div>
+
+      <h3 style="margin:18px 0 8px;font-size:15px;color:#162438;">Pré-visualização das primeiras linhas</h3>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead><tr>${sampleCols.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead>
+          <tbody>${sampleRowsHtml}</tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="abtn abtn-primary" id="btnConfirmImportCommit">3. Confirmar Importação no CRM</button>
+        <button type="button" class="abtn abtn-outline" id="btnCancelImport">Cancelar</button>
+      </div>
+    `;
+    area.hidden = false;
+
+    document.getElementById('btnCancelImport').addEventListener('click', () => {
+      area.hidden = true;
+      state.importPreview = null;
+    });
+
+    document.getElementById('btnConfirmImportCommit').addEventListener('click', async () => {
+      const mapping = {};
+      area.querySelectorAll('[data-map-target]').forEach((sel) => {
+        mapping[sel.getAttribute('data-map-target')] = sel.value;
+      });
+      try {
+        const res = await api('/api/admin/import/commit', {
+          method: 'POST',
+          body: {
+            action_type: preview.action_type,
+            mapping,
+            rows: preview.all_rows
+          }
+        });
+        area.hidden = true;
+        renderImportReport(res.report);
+        showBanner('Importação concluída com sucesso.');
+        loadSyncTab();
+        loadDashboard();
+      } catch (err) {
+        showBanner(err.message, true);
+      }
+    });
+  }
+
+  function renderImportReport(rep) {
+    const area = document.getElementById('importReportArea');
+    const detailBlock = (title, list) => {
+      if (!list || !list.length) return '';
+      return `<div style="margin-top:12px;"><strong>${title} (${list.length}):</strong><ul style="margin:6px 0 0;padding-left:18px;font-size:13px;">${list.map((i) => `<li>Linha ${i.line}${i.nome ? ` (${esc(i.nome)})` : ''}: ${esc(i.reason)}</li>`).join('')}</ul></div>`;
+    };
+    area.innerHTML = `
+      <div class="sale-card">
+        <h3 style="margin:0 0 10px;color:#162438;">Relatório da Importação</h3>
+        <div class="sale-memory-grid">
+          <div class="sale-memory-box"><span>Novos (CRM empresa)</span><strong>${rep.novos}</strong></div>
+          <div class="sale-memory-box"><span>Atualizados (Reconciliados)</span><strong>${rep.atualizados} (${rep.atualizados_do_site} do site)</strong></div>
+          <div class="sale-memory-box"><span>Duplicados ignorados</span><strong>${rep.duplicados}</strong></div>
+          <div class="sale-memory-box"><span>Conflitos para revisão</span><strong>${rep.conflitos}</strong></div>
+          <div class="sale-memory-box"><span>Linhas com erro</span><strong>${rep.erros}</strong></div>
+        </div>
+        ${detailBlock('Conflitos encontrados', rep.conflict_details)}
+        ${detailBlock('Duplicados ignorados', rep.duplicate_details)}
+        ${detailBlock('Linhas com erro', rep.error_details)}
+      </div>
+    `;
+    area.hidden = false;
+  }
+
+  /* ========================================================================
      EVENTOS GERAIS & INICIALIZAÇÃO
      ======================================================================== */
   document.addEventListener('DOMContentLoaded', async () => {
@@ -834,6 +1001,35 @@
       }
     });
 
+    const quickSearch = document.getElementById('quickUpdateSearch');
+    if (quickSearch) {
+      quickSearch.addEventListener('input', () => renderQuickUpdateList(quickSearch.value));
+    }
+
+    const importForm = document.getElementById('importUploadForm');
+    if (importForm) {
+      importForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const fileInp = document.getElementById('importFileInput');
+        if (!fileInp || !fileInp.files.length) {
+          showBanner('Selecione um arquivo .csv ou .xlsx.', true);
+          return;
+        }
+        const fd = new FormData();
+        fd.append('file', fileInp.files[0]);
+        try {
+          const res = await fetch('/api/admin/import/preview', { method: 'POST', body: fd });
+          const data = await res.json();
+          if (!res.ok || data.ok === false) {
+            throw new Error(data.error || 'Erro ao analisar planilha.');
+          }
+          renderImportPreview(data);
+        } catch (err) {
+          showBanner(err.message, true);
+        }
+      });
+    }
+
     document.addEventListener('click', async (e) => {
       const jump = e.target.closest('[data-jump-tab]');
       if (jump) { switchTab(jump.getAttribute('data-jump-tab')); return; }
@@ -864,6 +1060,27 @@
         try {
           await api(`/api/admin/users/${encodeURIComponent(uid)}`, { method: 'PATCH', body: { active: nextActive } });
           loadUsers();
+        } catch (err) {
+          showBanner(err.message, true);
+        }
+        return;
+      }
+
+      const quickSaveBtn = e.target.closest('[data-quick-save]');
+      if (quickSaveBtn) {
+        const lid = quickSaveBtn.getAttribute('data-quick-save');
+        const stageSel = document.querySelector(`.quick-stage-sel[data-lead-id="${lid}"]`);
+        const nextInp = document.querySelector(`.quick-next-inp[data-lead-id="${lid}"]`);
+        try {
+          await api(`/api/admin/leads/${encodeURIComponent(lid)}`, {
+            method: 'PATCH',
+            body: {
+              status: stageSel ? stageSel.value : undefined,
+              proxima_acao: nextInp ? nextInp.value : ''
+            }
+          });
+          showBanner('Lead atualizado rapidamente.');
+          loadSyncTab();
         } catch (err) {
           showBanner(err.message, true);
         }
