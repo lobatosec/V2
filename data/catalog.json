@@ -1,0 +1,942 @@
+{
+  "regions": [
+    {
+      "slug": "noroeste",
+      "name": "Setor Noroeste",
+      "filterValue": "Noroeste",
+      "shortCode": "NOROESTE",
+      "seoTitle": "Empreendimentos Emplavi no Setor Noroeste · Brasília | Salgueiro Imóveis",
+      "seoDescription": "Conheça os apartamentos Emplavi prontos para morar e em obras no Setor Noroeste (2, 3 e 4 quartos) com atendimento direto do corretor credenciado Leonardo Salgueiro.",
+      "headline": "Empreendimentos Emplavi no Setor Noroeste",
+      "intro": "O primeiro bairro ecológico planejado de Brasília reúne residenciais Emplavi de 2, 3 e 4 quartos, prontos para morar e em obras, próximos ao Parque Burle Marx e às principais vias do Plano Piloto.",
+      "heroImage": "NOROESTE-Parque dos Cedros-Fachada.jfif"
+    },
+    {
+      "slug": "sudoeste-quadra-500",
+      "name": "Quadra 500 · Sudoeste",
+      "filterValue": "Quadra 500 · Sudoeste",
+      "shortCode": "SUDOESTE",
+      "seoTitle": "Empreendimentos Emplavi na Quadra 500 do Sudoeste · Brasília | Salgueiro Imóveis",
+      "seoDescription": "Explore os residenciais de alto padrão da Emplavi na Quadra 500 do Sudoeste (2 a 5 quartos e coberturas) prontos e em obras com Leonardo Salgueiro.",
+      "headline": "Empreendimentos Emplavi na Quadra 500 do Sudoeste",
+      "intro": "Um dos endereços mais exclusivos e valorizados da capital federal. Confira os residenciais prontos e em obras na SQSW 500, com plantas amplas de 2 a 5 quartos e vista para áreas verdes.",
+      "heroImage": "SUDOESTE-Esmeralda-Fachada.jfif"
+    },
+    {
+      "slug": "guara",
+      "name": "Guará",
+      "filterValue": "Guará",
+      "shortCode": "GUARA",
+      "seoTitle": "Empreendimentos Emplavi no Guará II · Brasília | Salgueiro Imóveis",
+      "seoDescription": "Conheça o Ilha Bella e o Horizon no Guará II: apartamentos de 3 e 4 quartos em condomínio fechado com padrão Emplavi e assessoria direta de Leonardo Salgueiro.",
+      "headline": "Empreendimentos Emplavi no Guará",
+      "intro": "O padrão de qualidade construtiva Emplavi no Guará II em condomínios fechados prontos para morar, com infraestrutura completa de lazer clube e fácil acesso ao Metrô e principais vias.",
+      "heroImage": "GUARA_Ilha_Bella_Cartao.jfif"
+    }
+  ],
+  "developments": [
+    {
+      "slug": "parque-dos-cedros",
+      "codeSlug": "CEDROS",
+      "name": "Parque dos Cedros",
+      "region": "Noroeste",
+      "regionSlug": "noroeste",
+      "label": "Setor Noroeste · SQNW 306",
+      "statusText": "Pronto",
+      "statusClass": "ready",
+      "filterStatus": "Pronto",
+      "filterRooms": [
+        "4"
+      ],
+      "area": "165 a 374 m²",
+      "rooms": "4 Quartos",
+      "parking": "Até 4 Vagas",
+      "subtitle": "Padrão executivo com fachada em granito e pele de vidro",
+      "cardSubtitle": "4 quartos com lazer panorâmico na cobertura",
+      "description": "Pele de vidro com controle solar, fachada imponente em granito e planta inteligente com espaços fluidos e sofisticados.",
+      "image": "NOROESTE-Parque dos Cedros-Fachada.jfif",
+      "specs": [
+        {
+          "label": "Área Privativa",
+          "value": "165 a 374 m²"
+        },
+        {
+          "label": "Tipologia",
+          "value": "4 Quartos"
+        },
+        {
+          "label": "Garagem",
+          "value": "Até 4 Vagas"
+        }
+      ],
+      "features": [
+        "Pronto para morar com unidades entregues em padrão impecável de acabamento.",
+        "Espaço gourmet integrado e churrasqueira a gás embutida na varanda.",
+        "Cobertura coletiva panorâmica com sauna, spa de relaxamento e academia.",
+        "Localização com acesso fácil às vias principais da Asa Norte e Eixo Monumental."
+      ],
+      "officialLink": "https://emplavi.com.br/empreendimentos/parque-dos-cedros/",
+      "bookFile": "NOROESTE-Book-Cedros.pdf",
+      "seoTitle": "Parque dos Cedros (Setor Noroeste · SQNW 306) · Emplavi Brasília | Salgueiro Imóveis",
+      "seoDescription": "Parque dos Cedros — Setor Noroeste · SQNW 306: 4 Quartos, 165 a 374 m², Até 4 Vagas (Pronto). Solicite tabela, book oficial e visita com Leonardo Salgueiro."
+    },
+    {
+      "slug": "parque-das-palmeiras",
+      "codeSlug": "PALMEIRAS",
+      "name": "Parque das Palmeiras",
+      "region": "Noroeste",
+      "regionSlug": "noroeste",
+      "label": "Setor Noroeste · SQNW 302",
+      "statusText": "Pronto",
+      "statusClass": "ready",
+      "filterStatus": "Pronto",
+      "filterRooms": [
+        "2"
+      ],
+      "area": "68 a 153 m²",
+      "rooms": "2 Quartos",
+      "parking": "2 a 3 Vagas",
+      "subtitle": "Arquitetura sustentável e alto padrão no primeiro bairro ecológico do país",
+      "cardSubtitle": "2 quartos em frente à praça central do Noroeste",
+      "description": "Sustentabilidade com energia fotovoltaica, tomada para recarga de carro elétrico e localização premium ao lado do Parque Burle Marx.",
+      "image": "NOROESTE-Parque-das-palmeiras-fachada.jfif",
+      "specs": [
+        {
+          "label": "Área Privativa",
+          "value": "68 a 153 m²"
+        },
+        {
+          "label": "Tipologia",
+          "value": "2 Quartos"
+        },
+        {
+          "label": "Garagem",
+          "value": "2 a 3 Vagas"
+        }
+      ],
+      "features": [
+        "Localização nobre em frente à praça arborizada e a poucos passos do Parque Burle Marx.",
+        "Aquecimento solar central para água, reuso de águas pluviais e painéis fotovoltaicos para áreas comuns.",
+        "Suíte máster ampla com cuba dupla e espaço para closet walk-in.",
+        "Pronto para morar com unidades entregues em padrão impecável de acabamento."
+      ],
+      "officialLink": "https://emplavi.com.br/empreendimentos/parque-das-palmeiras/",
+      "bookFile": "NOROESTE-Book-Palmeiras.pdf",
+      "seoTitle": "Parque das Palmeiras (Setor Noroeste · SQNW 302) · Emplavi Brasília | Salgueiro Imóveis",
+      "seoDescription": "Parque das Palmeiras — Setor Noroeste · SQNW 302: 2 Quartos, 68 a 153 m², 2 a 3 Vagas (Pronto). Solicite tabela, book oficial e visita com Leonardo Salgueiro."
+    },
+    {
+      "slug": "parque-das-oliveiras",
+      "codeSlug": "OLIVEIRAS",
+      "name": "Parque das Oliveiras",
+      "region": "Noroeste",
+      "regionSlug": "noroeste",
+      "label": "Setor Noroeste · SQNW 302",
+      "statusText": "Pronto",
+      "statusClass": "ready",
+      "filterStatus": "Pronto",
+      "filterRooms": [
+        "4"
+      ],
+      "area": "145 a 322 m²",
+      "rooms": "4 Quartos",
+      "parking": "Até 4 Vagas",
+      "subtitle": "4 quartos e coberturas privativas em quadra consolidada do Noroeste",
+      "cardSubtitle": "4 quartos e coberturas privativas na SQNW 302",
+      "description": "Conceito contemporâneo em quadra nobre e arborizada. Plantas de 145 a 322 m² com alto padrão de acabamento e lazer completo.",
+      "image": "NOROESTE-Oliveiras-Fachada.jfif",
+      "specs": [
+        {
+          "label": "Área Privativa",
+          "value": "145 a 322 m²"
+        },
+        {
+          "label": "Tipologia",
+          "value": "4 Quartos"
+        },
+        {
+          "label": "Garagem",
+          "value": "Até 4 Vagas"
+        }
+      ],
+      "features": [
+        "Localização nobre na SQNW 302 Bloco B, cercado por praças e áreas verdes.",
+        "Apartamentos lineares de 145 a 163 m² e coberturas privativas de até 322 m².",
+        "Pronto para morar com acabamentos nobres, piso em porcelanato e fachada em granito.",
+        "Lazer de resort na cobertura coletiva com piscina aquecida, sauna, academia e espaço gourmet."
+      ],
+      "officialLink": "https://emplavi.com.br/empreendimentos/parque-das-oliveiras/",
+      "bookFile": "NOROESTE-Book-Oliveiras.pdf",
+      "seoTitle": "Parque das Oliveiras (Setor Noroeste · SQNW 302) · Emplavi Brasília | Salgueiro Imóveis",
+      "seoDescription": "Parque das Oliveiras — Setor Noroeste · SQNW 302: 4 Quartos, 145 a 322 m², Até 4 Vagas (Pronto). Solicite tabela, book oficial e visita com Leonardo Salgueiro."
+    },
+    {
+      "slug": "parque-das-castanheiras",
+      "codeSlug": "CASTANHEIRAS",
+      "name": "Parque das Castanheiras",
+      "region": "Noroeste",
+      "regionSlug": "noroeste",
+      "label": "Setor Noroeste · SQNW 102",
+      "statusText": "Pronto",
+      "statusClass": "ready",
+      "filterStatus": "Pronto",
+      "filterRooms": [
+        "3"
+      ],
+      "area": "124 a 305 m²",
+      "rooms": "3 Quartos",
+      "parking": "Até 3 Vagas",
+      "subtitle": "3 quartos e coberturas privativas com sofisticação atemporal",
+      "cardSubtitle": "3 quartos e coberturas privativas na SQNW 102",
+      "description": "Ambientes amplos, funcionais e sofisticados. 3 quartos de 124 a 305 m² em uma das localizações mais privilegiadas do Noroeste.",
+      "image": "NOROESTE-Castanheiras-Fachada.jfif",
+      "specs": [
+        {
+          "label": "Área Privativa",
+          "value": "124 a 305 m²"
+        },
+        {
+          "label": "Tipologia",
+          "value": "3 Quartos"
+        },
+        {
+          "label": "Garagem",
+          "value": "Até 3 Vagas"
+        }
+      ],
+      "features": [
+        "Localização privilegiada na SQNW 102 Bloco F com facilidade de acesso aos eixos viários de Brasília.",
+        "Plantas versáteis de 124 a 152 m² e coberturas privativas duplex de até 305 m².",
+        "Pronto para morar com unidades entregues em padrão executivo Emplavi.",
+        "Infraestrutura completa de lazer, segurança patrimonial 24h e alta eficiência energética."
+      ],
+      "officialLink": "https://emplavi.com.br/empreendimentos/parque-das-castanheiras/",
+      "bookFile": "NOROESTE-Book-Castanheiras.pdf",
+      "seoTitle": "Parque das Castanheiras (Setor Noroeste · SQNW 102) · Emplavi Brasília | Salgueiro Imóveis",
+      "seoDescription": "Parque das Castanheiras — Setor Noroeste · SQNW 102: 3 Quartos, 124 a 305 m², Até 3 Vagas (Pronto). Solicite tabela, book oficial e visita com Leonardo Salgueiro."
+    },
+    {
+      "slug": "parque-dos-jasmins",
+      "codeSlug": "JASMINS",
+      "name": "Parque dos Jasmins",
+      "region": "Noroeste",
+      "regionSlug": "noroeste",
+      "label": "Setor Noroeste · SQNW 307",
+      "statusText": "Pronto",
+      "statusClass": "ready",
+      "filterStatus": "Pronto",
+      "filterRooms": [
+        "2"
+      ],
+      "area": "73 a 165 m²",
+      "rooms": "Até 2 Quartos",
+      "parking": "Até 2 Vagas",
+      "subtitle": "Até 2 quartos com design contemporâneo e localização nobre",
+      "cardSubtitle": "Até 2 quartos e coberturas privativas na SQNW 307",
+      "description": "Otimização inteligente de espaços e design moderno. apartamentos de até 2 quartos prontos para morar com lazer exclusivo.",
+      "image": "NOROSTE-Jasmins-Fachada.jfif",
+      "specs": [
+        {
+          "label": "Área Privativa",
+          "value": "73 a 165 m²"
+        },
+        {
+          "label": "Tipologia",
+          "value": "Até 2 Quartos"
+        },
+        {
+          "label": "Garagem",
+          "value": "Até 2 Vagas"
+        }
+      ],
+      "features": [
+        "Endereço exclusivo na SQNW 307 Bloco F, uma das quadras mais desejadas do Noroeste.",
+        "Apartamentos de 73 a 82 m² e coberturas privativas duplex de até 165 m².",
+        "Ideal para moradia ou investimento com alta rentabilidade de locação no bairro.",
+        "Lazer completo na cobertura com piscina aquecida, churrasqueira gourmet e fitness center."
+      ],
+      "officialLink": "https://emplavi.com.br/empreendimentos/parque-dos-jasmins/",
+      "bookFile": "NOROESTE-Book-Jasmins.pdf",
+      "seoTitle": "Parque dos Jasmins (Setor Noroeste · SQNW 307) · Emplavi Brasília | Salgueiro Imóveis",
+      "seoDescription": "Parque dos Jasmins — Setor Noroeste · SQNW 307: Até 2 Quartos, 73 a 165 m², Até 2 Vagas (Pronto). Solicite tabela, book oficial e visita com Leonardo Salgueiro."
+    },
+    {
+      "slug": "jardins-azaleias",
+      "codeSlug": "AZALEIAS",
+      "name": "Jardins Azaleias",
+      "region": "Noroeste",
+      "regionSlug": "noroeste",
+      "label": "Setor Noroeste · SQNW 302",
+      "statusText": "Pronto",
+      "statusClass": "ready",
+      "filterStatus": "Pronto",
+      "filterRooms": [
+        "4"
+      ],
+      "area": "145 a 324 m²",
+      "rooms": "4 Quartos",
+      "parking": "Até 4 Vagas",
+      "subtitle": "4 quartos e coberturas privativas com vista livre e permanente",
+      "cardSubtitle": "4 quartos e coberturas privativas na SQNW 302",
+      "description": "A felicidade além do horizonte. Plantas inteligentes de 145 a 324 m² com acabamentos de primeiro nível e vista livre permanente.",
+      "image": "NOROESTE-Azaleias-Fachada.jfif",
+      "specs": [
+        {
+          "label": "Área Privativa",
+          "value": "145 a 324 m²"
+        },
+        {
+          "label": "Tipologia",
+          "value": "4 Quartos"
+        },
+        {
+          "label": "Garagem",
+          "value": "Até 4 Vagas"
+        }
+      ],
+      "features": [
+        "Localização nobre na SQNW 302 Bloco C, a passos da praça central e do Parque Burle Marx.",
+        "Apartamentos lineares de 145 a 163 m² e coberturas privativas cinematográficas de até 324 m².",
+        "Laje maciça com atenuação acústica de alto desempenho e fachada em granito insertado.",
+        "Pronto para morar com complexo de lazer completo, piscinas aquecidas e salão de festas privativo."
+      ],
+      "officialLink": "https://emplavi.com.br/empreendimentos/jardins-azaleias/",
+      "bookFile": "",
+      "seoTitle": "Jardins Azaleias (Setor Noroeste · SQNW 302) · Emplavi Brasília | Salgueiro Imóveis",
+      "seoDescription": "Jardins Azaleias — Setor Noroeste · SQNW 302: 4 Quartos, 145 a 324 m², Até 4 Vagas (Pronto). Solicite tabela, book oficial e visita com Leonardo Salgueiro."
+    },
+    {
+      "slug": "parque-das-figueiras",
+      "codeSlug": "FIGUEIRAS",
+      "name": "Parque das Figueiras",
+      "region": "Noroeste",
+      "regionSlug": "noroeste",
+      "label": "Setor Noroeste · SQNW 103",
+      "statusText": "Pronto",
+      "statusClass": "ready",
+      "filterStatus": "Pronto",
+      "filterRooms": [
+        "3"
+      ],
+      "area": "101 a 208 m²",
+      "rooms": "3 Quartos",
+      "parking": "Até 3 Vagas",
+      "subtitle": "3 quartos e coberturas privativas com conforto térmico e acústico",
+      "cardSubtitle": "3 quartos e coberturas privativas na SQNW 103",
+      "description": "Espaços fluidos, conforto térmico e acústico superior. Apartamentos de 3 quartos prontos para morar com complexo de lazer completo.",
+      "image": "NOREESTE-Figueiras-Fachada.jfif",
+      "specs": [
+        {
+          "label": "Área Privativa",
+          "value": "101 a 208 m²"
+        },
+        {
+          "label": "Tipologia",
+          "value": "3 Quartos"
+        },
+        {
+          "label": "Garagem",
+          "value": "Até 3 Vagas"
+        }
+      ],
+      "features": [
+        "Localização nobre na SQNW 103 com fácil mobilidade e comodidades ao redor.",
+        "Plantas fluidas e inteligentes de 101 a 115 m² e coberturas privativas duplex de até 208 m².",
+        "Pronto para morar com unidades entregues com acabamentos nobres e tecnologia predial.",
+        "Lazer completo na cobertura coletiva com piscina, sauna, fitness e churrasqueira gourmet."
+      ],
+      "officialLink": "https://emplavi.com.br/empreendimentos/parque-das-figueiras/",
+      "bookFile": "NOROESTE-Book-Figueiras.pdf",
+      "seoTitle": "Parque das Figueiras (Setor Noroeste · SQNW 103) · Emplavi Brasília | Salgueiro Imóveis",
+      "seoDescription": "Parque das Figueiras — Setor Noroeste · SQNW 103: 3 Quartos, 101 a 208 m², Até 3 Vagas (Pronto). Solicite tabela, book oficial e visita com Leonardo Salgueiro."
+    },
+    {
+      "slug": "parque-dos-jequitibas",
+      "codeSlug": "JEQUITIBAS",
+      "name": "Parque dos Jequitibás",
+      "region": "Noroeste",
+      "regionSlug": "noroeste",
+      "label": "Setor Noroeste · SQNW 302",
+      "statusText": "Em Obras",
+      "statusClass": "building",
+      "filterStatus": "Em construção",
+      "filterRooms": [
+        "2"
+      ],
+      "area": "62 a 178 m²",
+      "rooms": "2 Quartos",
+      "parking": "2 Vagas",
+      "subtitle": "2 quartos e coberturas privativas inspiradas na força e solidez do jequitibá",
+      "cardSubtitle": "2 quartos e coberturas privativas na SQNW 302",
+      "description": "Inspirado no jequitibá, símbolo de solidez e longevidade. plantas inteligentes de 2 quartos, lazer completo na cobertura e acabamento de alto nível.",
+      "image": "NOROESTE-Jequitibas-Fachada.jfif",
+      "specs": [
+        {
+          "label": "Área Privativa",
+          "value": "62 a 178 m²"
+        },
+        {
+          "label": "Tipologia",
+          "value": "2 Quartos"
+        },
+        {
+          "label": "Garagem",
+          "value": "2 Vagas"
+        }
+      ],
+      "features": [
+        "Localização nobre na SQNW 302 com fácil acesso à praça central e principais eixos viários.",
+        "Plantas inteligentes de 62 a 88 m² e coberturas privativas duplex de até 178 m².",
+        "Lazer completo na cobertura coletiva com piscina aquecida, espaço gourmet e fitness center.",
+        "Sustentabilidade integrada com energia solar para áreas comuns e medição individualizada."
+      ],
+      "officialLink": "https://emplavi.com.br/empreendimentos/parque-dos-jequitibas/",
+      "bookFile": "NOROESTE-Book-Jequitibas.pdf",
+      "seoTitle": "Parque dos Jequitibás (Setor Noroeste · SQNW 302) · Emplavi Brasília | Salgueiro Imóveis",
+      "seoDescription": "Parque dos Jequitibás — Setor Noroeste · SQNW 302: 2 Quartos, 62 a 178 m², 2 Vagas (Em Obras). Solicite tabela, book oficial e visita com Leonardo Salgueiro."
+    },
+    {
+      "slug": "parque-dos-buritis",
+      "codeSlug": "BURITIS",
+      "name": "Parque dos Buritis",
+      "region": "Noroeste",
+      "regionSlug": "noroeste",
+      "label": "Setor Noroeste · SQNW 107",
+      "statusText": "Em Obras",
+      "statusClass": "building",
+      "filterStatus": "Em construção",
+      "filterRooms": [
+        "4"
+      ],
+      "area": "212 a 456 m²",
+      "rooms": "4 Quartos Premium",
+      "parking": "Até 5 Vagas",
+      "subtitle": "4 quartos premium e coberturas cinematográficas ao lado do Burle Marx",
+      "cardSubtitle": "4 quartos premium e coberturas privativas ao lado do Burle Marx",
+      "description": "A evolução do alto padrão no Noroeste. 4 quartos premium de 212 a 456 m² com vista eterna para o Parque Burle Marx e lazer cinematográfico.",
+      "image": "NOROESTE-Buritis-Fachada.jfif",
+      "specs": [
+        {
+          "label": "Área Privativa",
+          "value": "212 a 456 m²"
+        },
+        {
+          "label": "Tipologia",
+          "value": "4 Quartos Premium"
+        },
+        {
+          "label": "Garagem",
+          "value": "Até 5 Vagas"
+        }
+      ],
+      "features": [
+        "Endereço super nobre na SQNW 107 ao lado da entrada principal do Parque Ecológico Burle Marx.",
+        "Apartamentos lineares de 212 a 232 m² e coberturas privativas exclusivas de até 456 m² com até 5 vagas.",
+        "Fachada imponente em granito nobre insertado, esquadrias com atenuação acústica e tecnologia de ponta.",
+        "Resort de lazer privativo no pilotis e na cobertura com piscinas aquecidas, spa de relaxamento e salão nobre."
+      ],
+      "officialLink": "https://emplavi.com.br/empreendimentos/parque-dos-buritis/",
+      "bookFile": "NOROESTE-Book-Buritis.pdf",
+      "seoTitle": "Parque dos Buritis (Setor Noroeste · SQNW 107) · Emplavi Brasília | Salgueiro Imóveis",
+      "seoDescription": "Parque dos Buritis — Setor Noroeste · SQNW 107: 4 Quartos Premium, 212 a 456 m², Até 5 Vagas (Em Obras). Solicite tabela, book oficial e visita com Leonardo Salgueiro."
+    },
+    {
+      "slug": "ilha-bella",
+      "codeSlug": "ILHABELLA",
+      "name": "Ilha Bella",
+      "region": "Guará",
+      "regionSlug": "guara",
+      "label": "Guará II · Próximo ao Metrô",
+      "statusText": "Pronto",
+      "statusClass": "ready",
+      "filterStatus": "Pronto",
+      "filterRooms": [
+        "3"
+      ],
+      "area": "97 a 109 m²",
+      "rooms": "3 Quartos",
+      "parking": "2 a 3 Vagas",
+      "subtitle": "Qualidade construtiva Emplavi com conceito de resort privativo",
+      "cardSubtitle": "3 quartos em condomínio fechado",
+      "description": "O consagrado padrão de qualidade Emplavi no Guará. Complexo aquático, segurança 24h e altíssimo potencial de valorização.",
+      "image": "GUARA_Ilha_Bella_Cartao.jfif",
+      "specs": [
+        {
+          "label": "Área Privativa",
+          "value": "97 a 109 m²"
+        },
+        {
+          "label": "Tipologia",
+          "value": "3 Quartos"
+        },
+        {
+          "label": "Garagem",
+          "value": "2 a 3 Vagas"
+        }
+      ],
+      "features": [
+        "Condomínio fechado pronto para morar com infraestrutura de lazer comparável a um resort 5 estrelas.",
+        "Excelente custo-benefício e alto potencial de valorização e rentabilidade de aluguel.",
+        "Próximo a estações do Metrô DF, polo comercial e escolas tradicionais.",
+        "Facilidades de financiamento direto e bancário com condições especiais."
+      ],
+      "officialLink": "https://emplavi.com.br/empreendimentos/ilha-bela-residence/",
+      "bookFile": "",
+      "seoTitle": "Ilha Bella (Guará II · Próximo ao Metrô) · Emplavi Brasília | Salgueiro Imóveis",
+      "seoDescription": "Ilha Bella — Guará II · Próximo ao Metrô: 3 Quartos, 97 a 109 m², 2 a 3 Vagas (Pronto). Solicite tabela, book oficial e visita com Leonardo Salgueiro."
+    },
+    {
+      "slug": "horizon",
+      "codeSlug": "HORIZON",
+      "name": "Horizon",
+      "region": "Guará",
+      "regionSlug": "guara",
+      "label": "Guará II · QI 33",
+      "statusText": "Pronto",
+      "statusClass": "ready",
+      "filterStatus": "Pronto",
+      "filterRooms": [
+        "3",
+        "4"
+      ],
+      "area": "110 a 162 m²",
+      "rooms": "3 e 4 Quartos",
+      "parking": "2 Vagas",
+      "subtitle": "O novo alto padrão Emplavi com lazer clube completo no Guará",
+      "cardSubtitle": "3 e 4 quartos em condomínio fechado",
+      "description": "O novo alto padrão de qualidade Emplavi no Guará. Lazer clube completo, plantas amplas e altíssimo potencial de valorização.",
+      "image": "GUARA-Horizon-Fachada.jfif",
+      "specs": [
+        {
+          "label": "Área Privativa",
+          "value": "110 a 162 m²"
+        },
+        {
+          "label": "Tipologia",
+          "value": "3 e 4 Quartos"
+        },
+        {
+          "label": "Garagem",
+          "value": "2 Vagas"
+        }
+      ],
+      "features": [
+        "Condomínio fechado de alto padrão com infraestrutura completa de lazer e convivência.",
+        "Plantas amplas e inteligentes de 110 a 162 m², incluindo coberturas privativas lineares.",
+        "Localização privilegiada na QI 33 do Guará II com fácil acesso às principais vias.",
+        "Pronto para morar com facilidades de financiamento direto e bancário."
+      ],
+      "officialLink": "https://emplavi.com.br/empreendimentos/horizon-club-residence/",
+      "bookFile": "",
+      "seoTitle": "Horizon (Guará II · QI 33) · Emplavi Brasília | Salgueiro Imóveis",
+      "seoDescription": "Horizon — Guará II · QI 33: 3 e 4 Quartos, 110 a 162 m², 2 Vagas (Pronto). Solicite tabela, book oficial e visita com Leonardo Salgueiro."
+    },
+    {
+      "slug": "residencial-topazio",
+      "codeSlug": "TOPAZIO",
+      "name": "Residencial Topázio",
+      "region": "Quadra 500 · Sudoeste",
+      "regionSlug": "sudoeste-quadra-500",
+      "label": "Quadra 500 · Sudoeste",
+      "statusText": "Pronto",
+      "statusClass": "ready",
+      "filterStatus": "Pronto",
+      "filterRooms": [
+        "3"
+      ],
+      "area": "139 a 211 m²",
+      "rooms": "3 Quartos",
+      "parking": "Até 4 Vagas",
+      "subtitle": "O ápice da exclusividade residencial em Brasília",
+      "cardSubtitle": "3 quartos e coberturas lineares exclusivas",
+      "description": "O ápice do requinte na nova Quadra 500. Fachada em granito nobre insertado, lazer com piscina aquecida e privacidade absoluta.",
+      "image": "NOROESTE-Topazio-Fachada.jfif",
+      "specs": [
+        {
+          "label": "Área Privativa",
+          "value": "139 a 211 m²"
+        },
+        {
+          "label": "Tipologia",
+          "value": "3 Quartos"
+        },
+        {
+          "label": "Garagem",
+          "value": "Até 4 Vagas"
+        }
+      ],
+      "features": [
+        "Fachada imponente em granito insertado e esquadrias de piso ao teto com atenuação acústica de alto desempenho.",
+        "Living panorâmico integrado à varanda gourmet com vista definitiva para área verde.",
+        "Lazer sofisticado: Piscina aquecida com raia, espaço gourmet privativo, academia com equipamentos profissionais e salão de festas nobre.",
+        "Infraestrutura completa para automação residencial e ponto de recarga individual para veículos elétricos."
+      ],
+      "officialLink": "https://emplavi.com.br/empreendimentos/residencial-topazio/",
+      "bookFile": "SUDOESTE-Book-Topazio.pdf",
+      "seoTitle": "Residencial Topázio (Quadra 500 · Sudoeste) · Emplavi Brasília | Salgueiro Imóveis",
+      "seoDescription": "Residencial Topázio — Quadra 500 · Sudoeste: 3 Quartos, 139 a 211 m², Até 4 Vagas (Pronto). Solicite tabela, book oficial e visita com Leonardo Salgueiro."
+    },
+    {
+      "slug": "residencial-safira",
+      "codeSlug": "SAFIRA",
+      "name": "Residencial Safira",
+      "region": "Quadra 500 · Sudoeste",
+      "regionSlug": "sudoeste-quadra-500",
+      "label": "Quadra 500 · Sudoeste",
+      "statusText": "Pronto",
+      "statusClass": "ready",
+      "filterStatus": "Pronto",
+      "filterRooms": [
+        "4"
+      ],
+      "area": "175 a 393 m²",
+      "rooms": "4 Quartos",
+      "parking": "4 Vagas",
+      "subtitle": "4 quartos e coberturas privativas de altíssimo padrão pronto para morar",
+      "cardSubtitle": "4 quartos e coberturas privativas na Quadra 500",
+      "description": "Preciosidade em cada detalhe na SQSW 500 Bloco Q. Plantas de 175 a 393 m², vista livre exuberante e arquitetura arrojada pronta para morar.",
+      "image": "SUDOESTE-Safira-Fachada.jfif",
+      "specs": [
+        {
+          "label": "Área Privativa",
+          "value": "175 a 393 m²"
+        },
+        {
+          "label": "Tipologia",
+          "value": "4 Quartos"
+        },
+        {
+          "label": "Garagem",
+          "value": "4 Vagas"
+        }
+      ],
+      "features": [
+        "Localização nobre na SQSW 500 Bloco Q com vista livre e definitiva para o Parque das Sucupiras.",
+        "Apartamentos lineares de 175 a 197 m² e coberturas privativas de 346 a 393 m².",
+        "Pronto para morar com unidades entregues em padrão impecável de acabamento e tecnologia.",
+        "Lazer sofisticado com piscinas aquecidas, salão de festas privativo, espaço gourmet e academia."
+      ],
+      "officialLink": "https://emplavi.com.br/empreendimentos/residencial-safira/",
+      "bookFile": "SUDOESTE-Book-Safira.pdf",
+      "seoTitle": "Residencial Safira (Quadra 500 · Sudoeste) · Emplavi Brasília | Salgueiro Imóveis",
+      "seoDescription": "Residencial Safira — Quadra 500 · Sudoeste: 4 Quartos, 175 a 393 m², 4 Vagas (Pronto). Solicite tabela, book oficial e visita com Leonardo Salgueiro."
+    },
+    {
+      "slug": "residencial-turmalina",
+      "codeSlug": "TURMALINA",
+      "name": "Residencial Turmalina",
+      "region": "Quadra 500 · Sudoeste",
+      "regionSlug": "sudoeste-quadra-500",
+      "label": "Quadra 500 · Sudoeste",
+      "statusText": "Pronto",
+      "statusClass": "ready",
+      "filterStatus": "Pronto",
+      "filterRooms": [
+        "4"
+      ],
+      "area": "238 a 518 m²",
+      "rooms": "4 Quartos",
+      "parking": "Até 5 Vagas",
+      "subtitle": "O ápice da sofisticação e conforto na Quadra 500 com 4 quartos",
+      "cardSubtitle": "4 quartos de alto luxo e coberturas privativas na Quadra 500",
+      "description": "O ápice da elegância e sofisticação na SQSW 500 Bloco P. Plantas de 238 a 518 m² com vista permanente e lazer incomparável pronto para morar.",
+      "image": "SUDOESTE-Turmalina-Fachada.jfif",
+      "specs": [
+        {
+          "label": "Área Privativa",
+          "value": "238 a 518 m²"
+        },
+        {
+          "label": "Tipologia",
+          "value": "4 Quartos"
+        },
+        {
+          "label": "Garagem",
+          "value": "Até 5 Vagas"
+        }
+      ],
+      "features": [
+        "Endereço privilegiado na SQSW 500 Bloco P com fachada monumental em granito e pele de vidro.",
+        "Plantas generosas de 238 a 261 m² e coberturas privativas exclusivas de até 518 m².",
+        "Infraestrutura completa de automação, aspiração central e recarga de carros elétricos.",
+        "Complexo de lazer privativo no pilotis e cobertura com piscinas aquecidas e vista panorâmica de Brasília."
+      ],
+      "officialLink": "https://emplavi.com.br/empreendimentos/residencial-turmalina/",
+      "bookFile": "",
+      "seoTitle": "Residencial Turmalina (Quadra 500 · Sudoeste) · Emplavi Brasília | Salgueiro Imóveis",
+      "seoDescription": "Residencial Turmalina — Quadra 500 · Sudoeste: 4 Quartos, 238 a 518 m², Até 5 Vagas (Pronto). Solicite tabela, book oficial e visita com Leonardo Salgueiro."
+    },
+    {
+      "slug": "residencial-ametista",
+      "codeSlug": "AMETISTA",
+      "name": "Residencial Ametista",
+      "region": "Quadra 500 · Sudoeste",
+      "regionSlug": "sudoeste-quadra-500",
+      "label": "Quadra 500 · Sudoeste",
+      "statusText": "Em Obras",
+      "statusClass": "building",
+      "filterStatus": "Em construção",
+      "filterRooms": [
+        "2"
+      ],
+      "area": "76 a 179 m²",
+      "rooms": "Até 2 Quartos",
+      "parking": "Até 2 Vagas",
+      "subtitle": "Requinte e bem-estar no coração da Quadra 500",
+      "cardSubtitle": "Até 2 quartos com varanda gourmet integrada",
+      "description": "Ambientes amplos e confortáveis com acabamentos de primeiro nível. Complexo de lazer refinado para sua família viver o melhor de Brasília.",
+      "image": "SUDOESTE-Ametista-Fachadda.jfif",
+      "specs": [
+        {
+          "label": "Área Privativa",
+          "value": "76 a 179 m²"
+        },
+        {
+          "label": "Tipologia",
+          "value": "Até 2 Quartos"
+        },
+        {
+          "label": "Garagem",
+          "value": "Até 2 Vagas"
+        }
+      ],
+      "features": [
+        "Planta inteligente com aproveitamento absoluto de iluminação natural e ventilação cruzada.",
+        "Acabamentos premium com porcelanato de grande formato e bancadas nobres.",
+        "Complexo de lazer exclusivo no pilotis e na cobertura com piscina de borda infinita.",
+        "Segurança patrimonial com guarita blindada e controle biométrico de acesso."
+      ],
+      "officialLink": "https://emplavi.com.br/empreendimentos/residencial-ametista/",
+      "bookFile": "SUDOESTE-Book-Ametista.pdf",
+      "seoTitle": "Residencial Ametista (Quadra 500 · Sudoeste) · Emplavi Brasília | Salgueiro Imóveis",
+      "seoDescription": "Residencial Ametista — Quadra 500 · Sudoeste: Até 2 Quartos, 76 a 179 m², Até 2 Vagas (Em Obras). Solicite tabela, book oficial e visita com Leonardo Salgueiro."
+    },
+    {
+      "slug": "residencial-ambar",
+      "codeSlug": "AMBAR",
+      "name": "Residencial Âmbar",
+      "region": "Quadra 500 · Sudoeste",
+      "regionSlug": "sudoeste-quadra-500",
+      "label": "Quadra 500 · Sudoeste",
+      "statusText": "Em Obras",
+      "statusClass": "building",
+      "filterStatus": "Em construção",
+      "filterRooms": [
+        "3"
+      ],
+      "area": "118 a 151 m²",
+      "rooms": "Até 3 Quartos",
+      "parking": "4 Vagas",
+      "subtitle": "Lançamento exclusivo com até 3 quartos na nova Quadra 500",
+      "cardSubtitle": "Até 3 quartos na nova Quadra 500 do Sudoeste",
+      "description": "Design contemporâneo e sofisticação na Quadra 500. plantas inteligentes com até 3 quartos, acabamento nobre e infraestrutura completa de lazer.",
+      "image": "SUDOESTE-Ambar-Fachada.jfif",
+      "specs": [
+        {
+          "label": "Área Privativa",
+          "value": "118 a 151 m²"
+        },
+        {
+          "label": "Tipologia",
+          "value": "Até 3 Quartos"
+        },
+        {
+          "label": "Garagem",
+          "value": "4 Vagas"
+        }
+      ],
+      "features": [
+        "Plantas modernas e inteligentes com até 3 quartos na prestigiada Quadra 500 do Sudoeste.",
+        "Fachada imponente com acabamentos nobres em granito e pele de vidro.",
+        "Complexo de lazer exclusivo com piscina aquecida, espaço gourmet e academia completa.",
+        "Condições especiais de lançamento com fluxo de pagamento direto durante o período de obras."
+      ],
+      "officialLink": "https://emplavi.com.br/empreendimentos/residencial-ambar/",
+      "bookFile": "",
+      "seoTitle": "Residencial Âmbar (Quadra 500 · Sudoeste) · Emplavi Brasília | Salgueiro Imóveis",
+      "seoDescription": "Residencial Âmbar — Quadra 500 · Sudoeste: Até 3 Quartos, 118 a 151 m², 4 Vagas (Em Obras). Solicite tabela, book oficial e visita com Leonardo Salgueiro."
+    },
+    {
+      "slug": "residencial-rubi",
+      "codeSlug": "RUBI",
+      "name": "Residencial Rubi",
+      "region": "Quadra 500 · Sudoeste",
+      "regionSlug": "sudoeste-quadra-500",
+      "label": "Quadra 500 · Sudoeste",
+      "statusText": "Em Obras",
+      "statusClass": "building",
+      "filterStatus": "Em construção",
+      "filterRooms": [
+        "4"
+      ],
+      "area": "239 a 505 m²",
+      "rooms": "4 Quartos",
+      "parking": "4 Vagas",
+      "subtitle": "Apartamentos de 4 quartos e coberturas privativas de altíssimo padrão",
+      "cardSubtitle": "4 quartos e coberturas privativas de altíssimo luxo",
+      "description": "Exclusividade absoluta na Quadra 500 do Sudoeste. apartamentos com 4 quartos de 239 a 505 m², vista livre permanente e lazer de resort.",
+      "image": "SUDOESTE-Rubi-Fachada.jfif",
+      "specs": [
+        {
+          "label": "Área Privativa",
+          "value": "239 a 505 m²"
+        },
+        {
+          "label": "Tipologia",
+          "value": "4 Quartos"
+        },
+        {
+          "label": "Garagem",
+          "value": "4 Vagas"
+        }
+      ],
+      "features": [
+        "Apartamentos lineares de 239 a 257 m² e coberturas privativas exclusivas de até 505 m².",
+        "Vista livre e permanente para a exuberante área verde da Quadra 500.",
+        "Acabamento primoroso com granito nobre insertado, tecnologia e automação predial.",
+        "Área de lazer completa no pilotis e cobertura com piscinas aquecidas, salão de festas e spa."
+      ],
+      "officialLink": "https://emplavi.com.br/empreendimentos/residencial-rubi/",
+      "bookFile": "SUDOESTE-Book-Rubi.pdf",
+      "seoTitle": "Residencial Rubi (Quadra 500 · Sudoeste) · Emplavi Brasília | Salgueiro Imóveis",
+      "seoDescription": "Residencial Rubi — Quadra 500 · Sudoeste: 4 Quartos, 239 a 505 m², 4 Vagas (Em Obras). Solicite tabela, book oficial e visita com Leonardo Salgueiro."
+    },
+    {
+      "slug": "residencial-diamante",
+      "codeSlug": "DIAMANTE",
+      "name": "Residencial Diamante",
+      "region": "Quadra 500 · Sudoeste",
+      "regionSlug": "sudoeste-quadra-500",
+      "label": "Quadra 500 · Sudoeste",
+      "statusText": "Em Obras",
+      "statusClass": "building",
+      "filterStatus": "Em construção",
+      "filterRooms": [
+        "4",
+        "5"
+      ],
+      "area": "343 a 796 m²",
+      "rooms": "5 Quartos",
+      "parking": "4 Vagas",
+      "subtitle": "O maior e mais luxuoso empreendimento da Quadra 500 com até 5 quartos",
+      "cardSubtitle": "5 quartos e coberturas cinematográficas na Quadra 500",
+      "description": "O ápice da sofisticação e imponência em Brasília. mansões suspensas com até 5 quartos de 343 a 796 m², privacidade absoluta e acabamento impecável.",
+      "image": "SUDOESTE-Diamante-Fachada.jfif",
+      "specs": [
+        {
+          "label": "Área Privativa",
+          "value": "343 a 796 m²"
+        },
+        {
+          "label": "Tipologia",
+          "value": "5 Quartos"
+        },
+        {
+          "label": "Garagem",
+          "value": "4 Vagas"
+        }
+      ],
+      "features": [
+        "Mansões suspensas de 343 a 405 m² e coberturas cinematográficas de até 796 m².",
+        "Vista deslumbrante e eterna para o Parque das Sucupiras e o horizonte de Brasília.",
+        "Elevadores privativos de alta velocidade com biometria e hall social exclusivo.",
+        "Padrão máximo de sofisticação com lazer privativo comparável aos melhores resorts do mundo."
+      ],
+      "officialLink": "https://emplavi.com.br/empreendimentos/residencial-diamante/",
+      "bookFile": "SUDOESTE-Book-Diamante.pdf",
+      "seoTitle": "Residencial Diamante (Quadra 500 · Sudoeste) · Emplavi Brasília | Salgueiro Imóveis",
+      "seoDescription": "Residencial Diamante — Quadra 500 · Sudoeste: 5 Quartos, 343 a 796 m², 4 Vagas (Em Obras). Solicite tabela, book oficial e visita com Leonardo Salgueiro."
+    },
+    {
+      "slug": "residencial-esmeralda",
+      "codeSlug": "ESMERALDA",
+      "name": "Residencial Esmeralda",
+      "region": "Quadra 500 · Sudoeste",
+      "regionSlug": "sudoeste-quadra-500",
+      "label": "Quadra 500 · Sudoeste",
+      "statusText": "Em Obras",
+      "statusClass": "building",
+      "filterStatus": "Em construção",
+      "filterRooms": [
+        "4"
+      ],
+      "area": "210 a 628 m²",
+      "rooms": "4 Quartos Premium",
+      "parking": "Até 5 Vagas",
+      "subtitle": "4 quartos premium e coberturas privativas de altíssimo padrão",
+      "cardSubtitle": "4 quartos premium e coberturas privativas na Quadra 500",
+      "description": "Preciosidade em cada detalhe na Quadra 500. Plantas de 210 a 628 m² em frente ao Parque das Sucupiras com acabamentos nobres e vista livre eterna.",
+      "image": "SUDOESTE-Esmeralda-Fachada.jfif",
+      "specs": [
+        {
+          "label": "Área Privativa",
+          "value": "210 a 628 m²"
+        },
+        {
+          "label": "Tipologia",
+          "value": "4 Quartos Premium"
+        },
+        {
+          "label": "Garagem",
+          "value": "Até 5 Vagas"
+        }
+      ],
+      "features": [
+        "Localização nobre na SQSW 500 Bloco V, em frente ao Parque das Sucupiras com vista livre definitiva.",
+        "Apartamentos lineares de 210 a 231 m² e coberturas privativas de até 628 m².",
+        "Varanda gourmet com churrasqueira a gás e opções de integração com cozinha gourmet em ilha.",
+        "Complexo de lazer exclusivo no pilotis e na cobertura com piscinas aquecidas, spa e academia de alto nível."
+      ],
+      "officialLink": "https://emplavi.com.br/empreendimentos/residencial-esmeralda/",
+      "bookFile": "SUDOESTE-Book-Esmeralda.pdf",
+      "seoTitle": "Residencial Esmeralda (Quadra 500 · Sudoeste) · Emplavi Brasília | Salgueiro Imóveis",
+      "seoDescription": "Residencial Esmeralda — Quadra 500 · Sudoeste: 4 Quartos Premium, 210 a 628 m², Até 5 Vagas (Em Obras). Solicite tabela, book oficial e visita com Leonardo Salgueiro."
+    },
+    {
+      "slug": "residencial-agata",
+      "codeSlug": "AGATA",
+      "name": "Residencial Ágata",
+      "region": "Quadra 500 · Sudoeste",
+      "regionSlug": "sudoeste-quadra-500",
+      "label": "Quadra 500 · Sudoeste",
+      "statusText": "Em Obras",
+      "statusClass": "building",
+      "filterStatus": "Em construção",
+      "filterRooms": [
+        "2"
+      ],
+      "area": "76 a 89 m²",
+      "rooms": "2 Quartos",
+      "parking": "2 Vagas",
+      "subtitle": "Sofisticação e modernidade na nova Quadra 500 do Sudoeste",
+      "cardSubtitle": "2 quartos com suíte e alto padrão na Quadra 500",
+      "description": "Sofisticação e modernidade na nova Quadra 500 do Sudoeste. Plantas inteligentes de 2 quartos de 76 a 89 m², acabamento de alto padrão e infraestrutura completa de lazer.",
+      "image": "SUDOESTE-Agata-Facahada.jfif",
+      "specs": [
+        {
+          "label": "Área Privativa",
+          "value": "76 a 89 m²"
+        },
+        {
+          "label": "Tipologia",
+          "value": "2 Quartos"
+        },
+        {
+          "label": "Garagem",
+          "value": "2 Vagas"
+        }
+      ],
+      "features": [
+        "Fachada contemporânea em granito insertado e esquadrias de alta eficiência acústica.",
+        "Plantas inteligentes e funcionais de 2 quartos com 76 m² a 89 m².",
+        "Infraestrutura para automação predial e tomada para recarga de veículo elétrico.",
+        "Área de lazer completa e mobiliada com piscina aquecida, academia e espaço gourmet.",
+        "Segurança avançada com controle de acesso biométrico e monitoramento por CFTV."
+      ],
+      "officialLink": "https://emplavi.com.br/empreendimentos/residencial-agata/",
+      "bookFile": "",
+      "seoTitle": "Residencial Ágata (Quadra 500 · Sudoeste) · Emplavi Brasília | Salgueiro Imóveis",
+      "seoDescription": "Residencial Ágata — Quadra 500 · Sudoeste: 2 Quartos, 76 a 89 m², 2 Vagas (Em Obras). Solicite tabela, book oficial e visita com Leonardo Salgueiro."
+    }
+  ]
+}

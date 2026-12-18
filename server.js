@@ -53,9 +53,114 @@ const MIME_TYPES = {
 };
 
 const BLOCKED_FILES = new Set([
-  'app.py', 'lead_service.py', 'server.js', 'update_blog.js',
+  'app.py', 'lead_service.py', 'seo_pages.py', 'server.js', 'update_blog.js',
   'requirements.txt', 'package.json', 'package-lock.json', '.env', '.env.example'
 ]);
+
+function loadCatalog() {
+  return JSON.parse(fs.readFileSync(path.join(BASE_DIR, 'data', 'catalog.json'), 'utf8'));
+}
+
+function escHtml(v) {
+  return String(v || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function waLink(originCode, body) {
+  const msg = `Olá, vim pelo site Salgueiro Imóveis [${originCode}] ${body}`;
+  return `https://wa.me/5561982063039?text=${encodeURIComponent(msg)}`;
+}
+
+function renderLocalRegionPage(slug) {
+  const catalog = loadCatalog();
+  const region = catalog.regions.find(r => r.slug === slug);
+  if (!region) return null;
+  const cfg = getLocalPublicConfig();
+  const siteUrl = cfg.siteUrl;
+  const canonical = `${siteUrl}/regiao/${region.slug}`;
+  const devs = catalog.developments.filter(d => d.regionSlug === slug);
+  const cards = devs.map(d => {
+    const code = `SI-${d.codeSlug}-TABELA`;
+    return `<article class="emplavi-card">
+      <div class="card-region-top-bar">${escHtml(region.name.toUpperCase())}</div>
+      <a href="/empreendimento/${escHtml(d.slug)}" class="emplavi-card-media" style="display:block;">
+        <img src="/${encodeURIComponent(d.image)}" alt="Fachada do ${escHtml(d.name)} Emplavi em ${escHtml(d.label)}" loading="lazy">
+        <span class="card-tag-status ${escHtml(d.statusClass)}">${escHtml(d.statusText)}</span>
+      </a>
+      <div class="emplavi-card-body">
+        <div class="card-emplavi-label">${escHtml(d.label)}</div>
+        <h2 class="card-prop-title"><a href="/empreendimento/${escHtml(d.slug)}" style="color:inherit;">${escHtml(d.name)}</a></h2>
+        <div class="card-mini-divider"></div>
+        <p class="card-prop-subtitle">${escHtml(d.cardSubtitle)}</p>
+        <div class="card-specs-emplavi">
+          <span class="spec-tag"><span class="spec-text">${escHtml(d.area)}</span></span>
+          <span class="spec-tag"><span class="spec-text">${escHtml(d.rooms)}</span></span>
+          <span class="spec-tag"><span class="spec-text">${escHtml(d.parking)}</span></span>
+        </div>
+        <p class="card-prop-text">${escHtml(d.description)}</p>
+        <div class="card-footer-actions">
+          <a href="/empreendimento/${escHtml(d.slug)}" class="btn btn-outline-navy btn-card-details">Ver Página</a>
+          <a href="${escHtml(waLink(code, `e quero a tabela do ${d.name}.`))}" class="btn btn-emplavi-primary btn-card-wa" target="_blank" rel="noopener"
+             data-development="${escHtml(d.name)}" data-region="${escHtml(d.region)}" data-cta-location="pagina_regiao_card" data-origin-code="${escHtml(code)}" data-action="tabela">Tabela & WhatsApp</a>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+  const schema = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: region.name, item: canonical }
+    ]
+  });
+  return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>${escHtml(region.seoTitle)}</title><meta name="description" content="${escHtml(region.seoDescription)}">
+  <link rel="canonical" href="${escHtml(canonical)}"><meta property="og:title" content="${escHtml(region.seoTitle)}">
+  <meta property="og:description" content="${escHtml(region.seoDescription)}"><meta property="og:url" content="${escHtml(canonical)}">
+  <meta property="og:image" content="${escHtml(`${siteUrl}/${encodeURIComponent(region.heroImage)}`)}">
+  <link rel="stylesheet" href="/style.css"><script type="application/ld+json">${schema}</script></head>
+  <body class="emplavi-theme"><header class="site-header"><div class="header-container"><a href="/" class="brand"><div class="brand-logo-wrap"><img src="/logo-credenciado.png" alt="Corretor Credenciado Emplavi" class="brand-emplavi-logo"><span class="brand-divider-v"></span><div class="brand-agent-info"><span class="brand-agent-name">Leonardo Salgueiro</span><span class="brand-agent-role"><span class="status-dot"></span> Corretor Credenciado Emplavi</span></div></div></a><nav class="desktop-nav"><a href="/regiao/noroeste" class="nav-item">Noroeste</a><a href="/regiao/sudoeste-quadra-500" class="nav-item">Quadra 500</a><a href="/regiao/guara" class="nav-item">Guará</a><a href="/" class="nav-item">Catálogo</a></nav></div></header>
+  <div class="emplavi-top-banner"><div class="container banner-inner"><nav class="emplavi-breadcrumbs"><a href="/" style="color:inherit;text-decoration:underline;">Início</a> » <span class="breadcrumb-current">${escHtml(region.name)}</span></nav><h1 class="banner-title">${escHtml(region.headline)}</h1><p class="banner-subtitle">${escHtml(region.intro)}</p></div></div>
+  <main class="si-seo-main"><section class="section-portfolio"><div class="container"><div class="properties-grid-emplavi">${cards}</div></div></section></main>
+  <script src="/tracking.js"></script><script src="/lead-form.js"></script></body></html>`;
+}
+
+function renderLocalDevPage(slug) {
+  const catalog = loadCatalog();
+  const d = catalog.developments.find(item => item.slug === slug);
+  if (!d) return null;
+  const region = catalog.regions.find(r => r.slug === d.regionSlug);
+  const regionName = region ? region.name : d.region;
+  const cfg = getLocalPublicConfig();
+  const siteUrl = cfg.siteUrl;
+  const canonical = `${siteUrl}/empreendimento/${d.slug}`;
+  const codeTabela = `SI-${d.codeSlug}-TABELA`;
+  const bookBtn = d.bookFile
+    ? `<a href="/books/${escHtml(d.bookFile)}" class="btn btn-outline-navy btn-block btn-book-download-action" data-development="${escHtml(d.name)}" data-region="${escHtml(d.region)}" data-origin-code="SI-${escHtml(d.codeSlug)}-BOOK" data-action="book">Baixar Book Oficial em PDF</a>`
+    : '';
+  const schema = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'ApartmentComplex',
+    name: d.name,
+    description: d.description,
+    url: canonical
+  });
+  return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>${escHtml(d.seoTitle)}</title><meta name="description" content="${escHtml(d.seoDescription)}">
+  <link rel="canonical" href="${escHtml(canonical)}"><meta property="og:title" content="${escHtml(d.seoTitle)}">
+  <meta property="og:description" content="${escHtml(d.seoDescription)}"><meta property="og:url" content="${escHtml(canonical)}">
+  <meta property="og:image" content="${escHtml(`${siteUrl}/${encodeURIComponent(d.image)}`)}">
+  <link rel="stylesheet" href="/style.css"><script type="application/ld+json">${schema}</script></head>
+  <body class="emplavi-theme"><header class="site-header"><div class="header-container"><a href="/" class="brand"><div class="brand-logo-wrap"><img src="/logo-credenciado.png" alt="Corretor Credenciado Emplavi" class="brand-emplavi-logo"><span class="brand-divider-v"></span><div class="brand-agent-info"><span class="brand-agent-name">Leonardo Salgueiro</span><span class="brand-agent-role"><span class="status-dot"></span> Corretor Credenciado Emplavi</span></div></div></a><nav class="desktop-nav"><a href="/regiao/noroeste" class="nav-item">Noroeste</a><a href="/regiao/sudoeste-quadra-500" class="nav-item">Quadra 500</a><a href="/regiao/guara" class="nav-item">Guará</a><a href="/" class="nav-item">Catálogo</a></nav></div></header>
+  <div class="emplavi-top-banner"><div class="container banner-inner"><nav class="emplavi-breadcrumbs"><a href="/" style="color:inherit;text-decoration:underline;">Início</a> » <a href="/regiao/${escHtml(d.regionSlug)}" style="color:inherit;text-decoration:underline;">${escHtml(regionName)}</a> » <span class="breadcrumb-current">${escHtml(d.name)}</span></nav><h1 class="banner-title">${escHtml(d.name)}</h1><p class="banner-subtitle">${escHtml(d.label)} · ${escHtml(d.rooms)} · ${escHtml(d.area)}</p></div></div>
+  <main class="si-seo-main"><section class="si-dev-detail-section"><div class="container"><div class="si-dev-detail-grid"><div class="si-dev-media-col"><div class="si-dev-hero-frame"><img src="/${encodeURIComponent(d.image)}" alt="Fachada ${escHtml(d.name)}"><span class="card-tag-status ${escHtml(d.statusClass)}">${escHtml(d.statusText)}</span></div><div class="si-dev-copy-block"><h2>Sobre o ${escHtml(d.name)}</h2><p>${escHtml(d.description)}</p></div></div><aside class="si-dev-cta-col"><div class="si-dev-cta-card"><h3>${escHtml(d.name)}</h3><div class="si-dev-cta-buttons"><button type="button" class="btn btn-emplavi-primary btn-block" data-open-lead-form="tabela" data-development="${escHtml(d.name)}">Solicitar Tabela & Simulação</button>${bookBtn}<a href="${escHtml(waLink(codeTabela, `e quero a tabela do ${d.name}.`))}" class="btn btn-wa-green btn-block" target="_blank" rel="noopener" data-development="${escHtml(d.name)}" data-region="${escHtml(d.region)}" data-origin-code="${escHtml(codeTabela)}" data-action="tabela">Pedir Tabela no WhatsApp</a></div></div></aside></div></div></section></main>
+  <script src="/tracking.js"></script><script src="/lead-form.js"></script></body></html>`;
+}
 
 function getLocalPublicConfig() {
   return {
@@ -373,13 +478,51 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
+  if (safePath === '/sitemap.xml') {
+    const catalog = loadCatalog();
+    const base = getLocalPublicConfig().siteUrl;
+    const today = new Date().toISOString().slice(0, 10);
+    const urls = [
+      `${base}/`,
+      `${base}/politica-de-privacidade`,
+      `${base}/termos-de-uso`,
+      ...catalog.regions.map(r => `${base}/regiao/${r.slug}`),
+      ...catalog.developments.map(d => `${base}/empreendimento/${d.slug}`)
+    ];
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${escHtml(u)}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`;
+    res.writeHead(200, { 'Content-Type': 'application/xml; charset=UTF-8' });
+    return res.end(xml);
+  }
+
+  if (safePath === '/robots.txt') {
+    const base = getLocalPublicConfig().siteUrl;
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=UTF-8' });
+    return res.end(`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: ${base}/sitemap.xml\n`);
+  }
+
+  const regMatch = safePath.match(/^\/regiao\/([a-z0-9-]+)\/?$/);
+  if (regMatch) {
+    const html = renderLocalRegionPage(regMatch[1]);
+    if (!html) { res.writeHead(404); return res.end('404 Região Não Encontrada'); }
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=UTF-8' });
+    return res.end(html);
+  }
+
+  const devMatch = safePath.match(/^\/empreendimento\/([a-z0-9-]+)\/?$/);
+  if (devMatch) {
+    const html = renderLocalDevPage(devMatch[1]);
+    if (!html) { res.writeHead(404); return res.end('404 Empreendimento Não Encontrado'); }
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=UTF-8' });
+    return res.end(html);
+  }
+
   if (safePath === '/' || safePath === '') safePath = '/index.html';
   if (safePath === '/politica-de-privacidade' || safePath === '/politica-de-privacidade/') safePath = '/politica-de-privacidade.html';
   if (safePath === '/termos-de-uso' || safePath === '/termos-de-uso/') safePath = '/termos-de-uso.html';
 
   const cleanRel = safePath.replace(/^\/+/, '');
   const parts = cleanRel.split('/');
-  if (parts.some(p => p.startsWith('.') || p === '..') || parts[0] === 'supabase' || BLOCKED_FILES.has(parts[parts.length - 1].toLowerCase())) {
+  if (parts.some(p => p.startsWith('.') || p === '..') || parts[0] === 'supabase' || parts[0] === 'data' || BLOCKED_FILES.has(parts[parts.length - 1].toLowerCase())) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=UTF-8' });
     return res.end('404 Arquivo Não Encontrado');
   }

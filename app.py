@@ -16,6 +16,12 @@ from lead_service import (
     validate_lgpd_request,
     verify_book_download_token,
 )
+from seo_pages import (
+    render_development_page,
+    render_region_page,
+    render_robots_txt,
+    render_sitemap_xml,
+)
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -49,10 +55,10 @@ ALLOWED_PUBLIC_EXTENSIONS = {
 }
 ALLOWED_PUBLIC_JSON_FILES = {'blog-posts.json'}
 BLOCKED_PUBLIC_FILES = {
-    'app.py', 'lead_service.py', 'server.js', 'update_blog.js',
+    'app.py', 'lead_service.py', 'seo_pages.py', 'server.js', 'update_blog.js',
     'requirements.txt', 'package.json', 'package-lock.json'
 }
-BLOCKED_PUBLIC_DIRS = {'supabase', 'templates', '__pycache__', 'books'}
+BLOCKED_PUBLIC_DIRS = {'supabase', 'templates', '__pycache__', 'books', 'data'}
 
 
 def _clean_tracking_id(raw_value: str, pattern: str) -> str:
@@ -176,6 +182,40 @@ def privacy_policy():
 def terms_of_use():
     """Página de Termos de Uso do site."""
     return _render_html_page('termos-de-uso.html')
+
+
+@app.route('/regiao/<slug>')
+@app.route('/regiao/<slug>/')
+def region_page(slug: str):
+    """Página dedicada e indexável por região."""
+    html_doc = render_region_page(slug, get_public_config(), get_gsc_verification_token())
+    if not html_doc:
+        abort(404)
+    return Response(html_doc, mimetype='text/html; charset=utf-8')
+
+
+@app.route('/empreendimento/<slug>')
+@app.route('/empreendimento/<slug>/')
+def development_page(slug: str):
+    """Página dedicada e indexável por empreendimento."""
+    html_doc = render_development_page(slug, get_public_config(), get_gsc_verification_token())
+    if not html_doc:
+        abort(404)
+    return Response(html_doc, mimetype='text/html; charset=utf-8')
+
+
+@app.route('/sitemap.xml')
+def sitemap_xml():
+    """Sitemap XML com home, regiões, empreendimentos e páginas institucionais."""
+    site_url = get_public_config()['siteUrl']
+    return Response(render_sitemap_xml(site_url), mimetype='application/xml; charset=utf-8')
+
+
+@app.route('/robots.txt')
+def robots_txt():
+    """Arquivo robots.txt orientando buscadores e bloqueando /admin e /api/."""
+    site_url = get_public_config()['siteUrl']
+    return Response(render_robots_txt(site_url), mimetype='text/plain; charset=utf-8')
 
 
 @app.route('/api/public-config')

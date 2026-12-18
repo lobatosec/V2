@@ -1518,6 +1518,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!data || !modalDynamicBody) return;
 
     const propMeta = getPropertyMetaByModalId(targetId, data);
+    const propSlug = propMeta.name
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
     const modalOriginCode = getTrackedOriginCode(propMeta.name, 'book');
     const modalWaUrl = buildTrackedWaUrl({
       developmentName: propMeta.name,
@@ -1575,6 +1581,11 @@ document.addEventListener('DOMContentLoaded', () => {
            data-origin-code="${modalOriginCode}"
            data-action="book">
           Falar Direto no WhatsApp
+        </a>
+        <a href="/empreendimento/${propSlug}"
+           class="btn btn-outline-navy btn-block"
+           style="text-align: center;">
+          Abrir Página Completa do Empreendimento
         </a>
         ${data.officialLink ? `
           <a href="${data.officialLink}" 
