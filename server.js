@@ -283,7 +283,6 @@ function insertSupabase(table, row) {
         'Content-Type': 'application/json',
         'Content-Length': body.length,
         'apikey': key,
-        'Authorization': `Bearer ${key}`,
         'Prefer': 'return=representation'
       },
       timeout: 8000

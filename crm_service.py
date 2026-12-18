@@ -153,7 +153,6 @@ class SupabaseAdminClient(SupabaseRestClient):
         data = json.dumps(body, ensure_ascii=False).encode('utf-8') if body is not None else None
         headers = {
             'apikey': self.service_key,
-            'Authorization': f'Bearer {self.service_key}',
             'Accept': 'application/json',
         }
         if data is not None:
