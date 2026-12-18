@@ -639,11 +639,10 @@
     document.addEventListener('click', (event) => {
       const bookBtn = event.target.closest('.btn-book-download-action');
       if (bookBtn && modalApi) {
-        const href = bookBtn.getAttribute('href') || '';
-        const isPdf = /\.pdf(\?.*)?$/i.test(href);
-        if (isPdf) {
+        const bookFileAttr = (bookBtn.getAttribute('data-book-file') || '').trim();
+        if (bookFileAttr && /\.pdf$/i.test(bookFileAttr)) {
           event.preventDefault();
-          const fileName = href.split('/').pop().split('?')[0];
+          const fileName = bookFileAttr.split('/').pop();
           const devName = bookBtn.getAttribute('data-development') || '';
           const sizeMatch = (bookBtn.textContent || '').match(/\(([^)]+)\)/);
           const sizeLabel = sizeMatch ? ` (${sizeMatch[1]})` : '';

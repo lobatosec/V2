@@ -143,7 +143,7 @@ function renderLocalDevPage(slug) {
   const canonical = `${siteUrl}/empreendimento/${d.slug}`;
   const codeTabela = `SI-${d.codeSlug}-TABELA`;
   const bookBtn = d.bookFile
-    ? `<a href="/books/${escHtml(d.bookFile)}" class="btn btn-outline-navy btn-block btn-book-download-action" data-development="${escHtml(d.name)}" data-region="${escHtml(d.region)}" data-origin-code="SI-${escHtml(d.codeSlug)}-BOOK" data-action="book">Baixar Book Oficial em PDF</a>`
+    ? `<button type="button" class="btn btn-outline-navy btn-block btn-book-download-action" data-book-file="${escHtml(d.bookFile)}" data-development="${escHtml(d.name)}" data-region="${escHtml(d.region)}" data-origin-code="SI-${escHtml(d.codeSlug)}-BOOK" data-action="book">Baixar Book Oficial em PDF</button>`
     : '';
   const schema = JSON.stringify({
     '@context': 'https://schema.org',
@@ -462,7 +462,7 @@ const server = http.createServer(async (req, res) => {
       ok: true,
       saved_to_db: false,
       protocol,
-      message: `Protocolo de referência ${protocol} gerado. Envie também pelo WhatsApp ou e-mail oficial indicado nesta página para atendimento imediato.`
+      message: `Protocolo de referência ${protocol} gerado. Envie também pelo WhatsApp oficial (61) 98206-3039 para atendimento imediato.`
     });
   }
 
@@ -510,6 +510,11 @@ const server = http.createServer(async (req, res) => {
     const base = getLocalPublicConfig().siteUrl;
     res.writeHead(200, { 'Content-Type': 'text/plain; charset=UTF-8' });
     return res.end(`User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: ${base}/sitemap.xml\n`);
+  }
+
+  if (safePath === '/regiao/quadra-500' || safePath === '/regiao/quadra-500/') {
+    res.writeHead(301, { Location: '/regiao/sudoeste-quadra-500' });
+    return res.end();
   }
 
   const regMatch = safePath.match(/^\/regiao\/([a-z0-9-]+)\/?$/);

@@ -108,7 +108,7 @@ def _render_footer() -> str:
       <div class="footer-top-grid">
         <div class="footer-brand-column">
           <p class="footer-emplavi-text">
-            Leonardo Frausino Salgueiro — Corretor Credenciado Emplavi em Brasília/DF (CRECI-DF XXXXX · em atualização).
+            Leonardo Frausino Salgueiro — Corretor Credenciado Emplavi em Brasília/DF.
           </p>
         </div>
         <div class="footer-col-nav">
@@ -353,15 +353,16 @@ def render_development_page(dev_slug: str, public_config: Dict[str, Any], gsc_to
     if dev.get('bookFile'):
         book_code = f"SI-{dev['codeSlug']}-BOOK"
         book_cta_html = f"""
-        <a href="/books/{_esc(dev['bookFile'])}"
-           class="btn btn-outline-navy btn-block btn-book-download-action"
-           data-development="{_esc(dev['name'])}"
-           data-region="{_esc(dev['region'])}"
-           data-cta-location="pagina_empreendimento_book"
-           data-origin-code="{_esc(book_code)}"
-           data-action="book">
+        <button type="button"
+                class="btn btn-outline-navy btn-block btn-book-download-action"
+                data-book-file="{_esc(dev['bookFile'])}"
+                data-development="{_esc(dev['name'])}"
+                data-region="{_esc(dev['region'])}"
+                data-cta-location="pagina_empreendimento_book"
+                data-origin-code="{_esc(book_code)}"
+                data-action="book">
           Baixar Book Oficial em PDF
-        </a>"""
+        </button>"""
 
     official_html = ''
     if dev.get('officialLink'):

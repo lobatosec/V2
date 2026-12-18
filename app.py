@@ -188,6 +188,13 @@ def terms_of_use():
     return _render_html_page('termos-de-uso.html')
 
 
+@app.route('/regiao/quadra-500')
+@app.route('/regiao/quadra-500/')
+def redirect_quadra_500():
+    """Redireciona permanentemente a rota curta da Quadra 500 para a URL canônica."""
+    return redirect('/regiao/sudoeste-quadra-500', code=301)
+
+
 @app.route('/regiao/<slug>')
 @app.route('/regiao/<slug>/')
 def region_page(slug: str):
@@ -333,7 +340,7 @@ def create_lgpd_request():
         'message': (
             f"Solicitação registrada sob o protocolo {result['protocol']}. Responderemos em até 15 dias."
             if result['saved_to_db']
-            else f"Protocolo de referência {result['protocol']} gerado. Envie também pelo WhatsApp ou e-mail oficial indicado nesta página para atendimento imediato."
+            else f"Protocolo de referência {result['protocol']} gerado. Envie também pelo WhatsApp oficial (61) 98206-3039 para atendimento imediato."
         )
     })
     resp.headers['Cache-Control'] = 'no-store'

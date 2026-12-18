@@ -182,6 +182,8 @@ def create_book_download_token(file_name: str, lead_code: str, ttl_seconds: int 
 def verify_book_download_token(file_name: str, lead_code: str, token: str) -> bool:
     if not file_name or not lead_code or not token or '.' not in token:
         return False
+    if not re.fullmatch(r'SI-\d{4}-[A-Z0-9]{4}', lead_code):
+        return False
     if file_name not in get_valid_book_files():
         return False
     try:

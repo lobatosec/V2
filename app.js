@@ -1893,10 +1893,12 @@ document.addEventListener('DOMContentLoaded', () => {
             .replace(/(^|\s)\S/g, (l) => l.toUpperCase())
             .replace(/\b(Dos|Das|Do|Da|De)\b/g, (m) => m.toLowerCase());
           const originCode = getTrackedOriginCode(devName, 'book');
-          btn.classList.remove('wa-mode');
-          btn.href = val;
           const fileName = val.split('/').pop();
-          btn.setAttribute('download', fileName);
+          btn.classList.remove('wa-mode');
+          btn.removeAttribute('href');
+          btn.removeAttribute('download');
+          btn.removeAttribute('target');
+          btn.setAttribute('data-book-file', fileName);
           btn.setAttribute('data-development', devName);
           btn.setAttribute('data-region', regionName);
           btn.setAttribute('data-cta-location', 'workshop_book_download');
