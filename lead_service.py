@@ -402,6 +402,23 @@ def persist_lead(cleaned_lead: Dict[str, Any], ip_hash: str) -> Dict[str, Any]:
     row_to_insert = dict(cleaned_lead)
     row_to_insert['lead_code'] = lead_code
     row_to_insert['ip_hash'] = ip_hash
+    # Congela a versão vigente dos termos aceitos no momento em que o lead nasce
+    terms_ver = '1.0'
+    terms_pct = 5.0
+    terms_win = 180
+    if client.is_configured:
+        try:
+            from crm_service import get_effective_terms_for_new_lead
+            eff = get_effective_terms_for_new_lead()
+            terms_ver = str(eff.get('version') or '1.0')
+            terms_pct = float(eff.get('commission_share_pct') or 5.0)
+            terms_win = int(eff.get('attribution_window_days') or 180)
+        except Exception:
+            pass
+    row_to_insert['terms_version_at_creation'] = terms_ver
+    row_to_insert['share_pct_at_creation'] = terms_pct
+    row_to_insert['attribution_window_days_at_creation'] = terms_win
+    row_to_insert.setdefault('last_interaction_at', row_to_insert.get('consent_contact_at'))
 
     book_file = cleaned_lead.get('book_downloaded_file') or ''
     book_token = create_book_download_token(book_file, lead_code) if book_file else ''
@@ -465,6 +482,17 @@ def persist_lead(cleaned_lead: Dict[str, Any], ip_hash: str) -> Dict[str, Any]:
                 'utm_medium': cleaned_lead.get('utm_medium'),
                 'utm_campaign': cleaned_lead.get('utm_campaign'),
             })
+
+    try:
+        from crm_service import dispatch_external_alert
+        dispatch_external_alert(
+            'novo_lead',
+            f"Novo lead captado pelo site ({cleaned_lead.get('tipo_solicitacao')}) — Origem: {cleaned_lead.get('origin_code')}.",
+            lead_code=lead_code,
+            development=cleaned_lead.get('empreendimento') or '',
+        )
+    except Exception:
+        pass
 
     return {
         'saved_to_db': True,

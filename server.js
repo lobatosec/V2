@@ -53,7 +53,8 @@ const MIME_TYPES = {
 };
 
 const BLOCKED_FILES = new Set([
-  'app.py', 'lead_service.py', 'seo_pages.py', 'server.js', 'update_blog.js',
+  'app.py', 'lead_service.py', 'seo_pages.py', 'crm_service.py', 'admin_routes.py',
+  'admin.html', 'server.js', 'update_blog.js',
   'requirements.txt', 'package.json', 'package-lock.json', '.env', '.env.example'
 ]);
 
@@ -476,6 +477,16 @@ const server = http.createServer(async (req, res) => {
       }
       return sendJson(res, 500, { error: err.message });
     }
+  }
+
+  if (safePath === '/admin' || safePath === '/admin/') {
+    const adminHtmlPath = path.join(BASE_DIR, 'admin.html');
+    res.writeHead(200, {
+      'Content-Type': 'text/html; charset=UTF-8',
+      'Cache-Control': 'no-store',
+      'X-Robots-Tag': 'noindex, nofollow'
+    });
+    return fs.createReadStream(adminHtmlPath).pipe(res);
   }
 
   if (safePath === '/sitemap.xml') {

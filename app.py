@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 from flask import Flask, Response, abort, jsonify, redirect, request, send_from_directory
 
+from admin_routes import admin_bp
 from lead_service import (
     BOOKS_DIR,
     check_rate_limit,
@@ -47,6 +48,7 @@ def _load_dotenv(dotenv_path: Path) -> None:
 _load_dotenv(BASE_DIR / '.env')
 
 app = Flask(__name__, static_folder=None)
+app.register_blueprint(admin_bp)
 
 # Apenas extensões e arquivos públicos permitidos (nunca expor código do servidor, .env ou SQL)
 ALLOWED_PUBLIC_EXTENSIONS = {
@@ -55,7 +57,8 @@ ALLOWED_PUBLIC_EXTENSIONS = {
 }
 ALLOWED_PUBLIC_JSON_FILES = {'blog-posts.json'}
 BLOCKED_PUBLIC_FILES = {
-    'app.py', 'lead_service.py', 'seo_pages.py', 'server.js', 'update_blog.js',
+    'app.py', 'lead_service.py', 'seo_pages.py', 'crm_service.py', 'admin_routes.py',
+    'admin.html', 'server.js', 'update_blog.js',
     'requirements.txt', 'package.json', 'package-lock.json'
 }
 BLOCKED_PUBLIC_DIRS = {'supabase', 'templates', '__pycache__', 'books', 'data'}
