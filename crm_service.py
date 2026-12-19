@@ -402,23 +402,7 @@ def build_alerts(
     alerts: List[Dict[str, Any]] = []
     sold_lead_ids = {str(s.get('lead_id')) for s in sales}
 
-    # 1. Termos da parceria pendentes de aceite pelo corretor
-    active_ver = str(active_terms.get('version') or '1.0')
-    accepted_active = any(str(a.get('terms_version')) == active_ver for a in acceptances)
-    if not accepted_active:
-        alerts.append({
-            'id': f'terms-{active_ver}',
-            'severity': 'alto',
-            'type': 'termos_pendentes',
-            'title': f'Termos da parceria v{active_ver} aguardando aceite do corretor',
-            'detail': 'Leonardo Salgueiro precisa registrar o aceite da versão atual na aba Termos da Parceria.',
-            'lead_code': '',
-            'lead_id': '',
-            'action_label': 'Abrir Termos',
-            'target_tab': 'terms',
-        })
-
-    # 2. Alerta de CRM espelho sem atualização há > 7 dias
+    # 1. Alerta de CRM espelho sem atualização há > 7 dias
     if leads:
         last_sync_dt = _parse_iso_dt(sync_logs[0].get('created_at')) if sync_logs else None
         if not last_sync_dt or (now - last_sync_dt).days >= 7:

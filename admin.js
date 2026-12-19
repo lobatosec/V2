@@ -88,7 +88,6 @@
     const roleLabel = user.role === 'proprietario' ? 'Proprietário' : 'Corretor';
     document.getElementById('adminUserBadge').textContent = `${user.name} · ${roleLabel}`;
     document.getElementById('tabBtnUsers').hidden = user.role !== 'proprietario';
-    document.getElementById('ownerTermsConfigCard').hidden = user.role !== 'proprietario';
   }
 
   function switchTab(tabName) {
@@ -104,7 +103,6 @@
     if (tabName === 'sales') loadSales();
     if (tabName === 'sync') loadSyncTab();
     if (tabName === 'alerts') loadDashboard();
-    if (tabName === 'terms') loadTerms();
     if (tabName === 'users' && state.user?.role === 'proprietario') loadUsers();
   }
 
@@ -132,33 +130,7 @@
     }
   }
 
-  function renderFixedTermsStrip(dash) {
-    const terms = dash.active_terms || {};
-    const accepted = dash.terms_accepted_current_version;
-    const accInfo = dash.latest_acceptance;
-    const pct = Number(terms.commission_share_pct ?? 5).toFixed(2);
-    const win = terms.attribution_window_days || 180;
-
-    const statusHtml = accepted
-      ? `<span style="color:#86efac;font-weight:800;">✓ Aceito (v${esc(terms.version)} em ${fmtDateTime(accInfo?.accepted_at)})</span>`
-      : `<button type="button" class="abtn abtn-gold abtn-sm" id="btnStripAcceptTerms">Revisar e Aceitar Termos v${esc(terms.version)}</button>`;
-
-    document.getElementById('fixedTermsStrip').innerHTML = `
-      <div>
-        <strong>Termos da Parceria (v${esc(terms.version)}):</strong>
-        Participação de <strong>${pct}% sobre a comissão efetivamente recebida pelo corretor</strong> em vendas originadas pelo site dentro da janela de <strong>${win} dias</strong> (não é sobre o valor do imóvel).
-      </div>
-      <div>${statusHtml}</div>
-    `;
-
-    const acceptBtn = document.getElementById('btnStripAcceptTerms');
-    if (acceptBtn) {
-      acceptBtn.addEventListener('click', () => switchTab('terms'));
-    }
-  }
-
   function renderDashboard(dash) {
-    renderFixedTermsStrip(dash);
     document.getElementById('transparencyNotice').textContent = dash.transparency_notice || '';
 
     const k = dash.kpis;
@@ -665,71 +637,8 @@
   }
 
   /* ========================================================================
-     TERMOS DA PARCERIA & USUÁRIOS
+     USUÁRIOS
      ======================================================================== */
-  async function loadTerms() {
-    try {
-      const res = await api('/api/admin/terms');
-      state.termsData = res;
-      const t = res.active_terms;
-      const accepted = res.accepted_current_version;
-
-      document.getElementById('termsOverviewCard').innerHTML = `
-        <div class="card-head-row">
-          <div>
-            <h2>Termos da Parceria · Versão ${esc(t.version)}</h2>
-            <p class="muted-text">Regra comercial clara entre Leonardo Lobato (Proprietário do site/CRM) e Leonardo Salgueiro (Corretor).</p>
-          </div>
-          ${accepted
-            ? '<span class="stage-badge is-sold">✓ Versão Atual Aceita</span>'
-            : '<button type="button" class="abtn abtn-gold" id="btnAcceptActiveTerms">Registrar Aceite desta Versão</button>'}
-        </div>
-        <p style="font-size:15px;line-height:1.65;">${esc(t.terms_summary)}</p>
-        <div class="sale-memory-grid">
-          <div class="sale-memory-box"><span>Participação sobre Comissão</span><strong>${Number(t.commission_share_pct).toFixed(2)}% (não sobre o imóvel)</strong></div>
-          <div class="sale-memory-box"><span>Janela de Atribuição</span><strong>${t.attribution_window_days} dias</strong></div>
-          <div class="sale-memory-box"><span>Prazo após Recebimento</span><strong>${t.payment_due_days} dias</strong></div>
-          <div class="sale-memory-box"><span>Mensalidade / Manutenção</span><strong>${t.monthly_fee_enabled ? fmtMoney(t.monthly_fee_amount) : 'Desligada (R$ 0,00)'}</strong></div>
-        </div>
-      `;
-
-      const accBtn = document.getElementById('btnAcceptActiveTerms');
-      if (accBtn) {
-        accBtn.addEventListener('click', async () => {
-          try {
-            await api('/api/admin/terms/accept', { method: 'POST', body: {} });
-            showBanner('Aceite dos Termos da Parceria registrado com data/hora.');
-            loadTerms();
-            loadDashboard();
-          } catch (err) {
-            showBanner(err.message, true);
-          }
-        });
-      }
-
-      // Preenche formulário do proprietário
-      if (state.user?.role === 'proprietario') {
-        document.getElementById('cfgPct').value = t.commission_share_pct;
-        document.getElementById('cfgWindow').value = t.attribution_window_days;
-        document.getElementById('cfgDueDays').value = t.payment_due_days;
-        document.getElementById('cfgMonthlyEnabled').value = String(Boolean(t.monthly_fee_enabled));
-        document.getElementById('cfgMonthlyAmount').value = t.monthly_fee_amount || 0;
-      }
-
-      const accList = res.acceptances || [];
-      document.getElementById('termsAcceptancesList').innerHTML = accList.length
-        ? `<div class="history-list">${accList.map((a) => `
-            <div class="history-item">
-              <div class="history-meta">${fmtDateTime(a.accepted_at)} · Versão <strong>${esc(a.terms_version)}</strong></div>
-              <div>Aceito por <strong>${esc(a.user_name)}</strong> (${esc(a.user_email)}) — ${Number(a.commission_share_pct).toFixed(2)}% da comissão · janela ${a.attribution_window_days} dias · prazo ${a.payment_due_days} dias.</div>
-            </div>
-          `).join('')}</div>`
-        : '<p class="muted-text">Nenhum aceite registrado ainda.</p>';
-    } catch (err) {
-      showBanner(err.message, true);
-    }
-  }
-
   async function loadUsers() {
     try {
       const res = await api('/api/admin/users');
@@ -963,28 +872,6 @@
     document.getElementById('btnResetLeadFilters').addEventListener('click', () => {
       document.getElementById('leadsFilterForm').reset();
       loadLeads();
-    });
-
-    document.getElementById('ownerTermsForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      try {
-        await api('/api/admin/terms/config', {
-          method: 'POST',
-          body: {
-            commission_share_pct: Number(fd.get('commission_share_pct')),
-            attribution_window_days: Number(fd.get('attribution_window_days')),
-            payment_due_days: Number(fd.get('payment_due_days')),
-            monthly_fee_enabled: fd.get('monthly_fee_enabled') === 'true',
-            monthly_fee_amount: Number(fd.get('monthly_fee_amount') || 0)
-          }
-        });
-        showBanner('Nova versão dos Termos publicada (válida para novos leads após aceite).');
-        loadTerms();
-        loadDashboard();
-      } catch (err) {
-        showBanner(err.message, true);
-      }
     });
 
     document.getElementById('createUserForm').addEventListener('submit', async (e) => {

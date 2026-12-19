@@ -60,15 +60,11 @@
       <button type="button" class="admin-tab" data-tab="sales">Vendas & Participação (5%)</button>
       <button type="button" class="admin-tab" data-tab="sync">Importar & Rotina</button>
       <button type="button" class="admin-tab" data-tab="alerts">Alertas <span id="tabAlertCount" class="alert-pill-count">0</span></button>
-      <button type="button" class="admin-tab" data-tab="terms">Termos da Parceria</button>
       <button type="button" class="admin-tab" data-tab="users" id="tabBtnUsers" hidden>Usuários</button>
     </nav>
 
     <main class="admin-content">
       <div id="adminGlobalBanner" class="admin-banner-msg" hidden></div>
-
-      <!-- RESUMO FIXO DOS TERMOS DA PARCERIA -->
-      <section id="fixedTermsStrip" class="fixed-terms-strip" aria-label="Resumo fixo dos Termos da Parceria"></section>
 
       <!-- ABA 1: DASHBOARD -->
       <section class="admin-panel" data-panel="dashboard">
@@ -254,47 +250,6 @@
             <h2>Canais de Notificação</h2>
             <div id="alertChannelsInfo"></div>
           </div>
-        </div>
-      </section>
-
-      <!-- ABA 5: TERMOS DA PARCERIA -->
-      <section class="admin-panel" data-panel="terms" hidden>
-        <div class="admin-card" id="termsOverviewCard"></div>
-        <div class="admin-card" id="ownerTermsConfigCard" hidden>
-          <h2>Configurar Regras da Parceria (Exclusivo do Proprietário)</h2>
-          <p class="muted-text">Qualquer alteração cria uma nova versão e vale <strong>somente para leads criados após o novo aceite</strong> do corretor, sem alterar retroativamente leads antigos.</p>
-          <form id="ownerTermsForm" class="admin-form two-col-form">
-            <div class="af-field">
-              <label for="cfgPct">Percentual sobre a comissão do corretor (%)</label>
-              <input type="number" step="0.1" min="0" max="50" id="cfgPct" name="commission_share_pct" required>
-            </div>
-            <div class="af-field">
-              <label for="cfgWindow">Janela de atribuição (dias)</label>
-              <input type="number" min="1" max="1095" id="cfgWindow" name="attribution_window_days" required>
-            </div>
-            <div class="af-field">
-              <label for="cfgDueDays">Prazo de pagamento após recebimento da comissão (dias)</label>
-              <input type="number" min="0" max="180" id="cfgDueDays" name="payment_due_days" required>
-            </div>
-            <div class="af-field">
-              <label for="cfgMonthlyEnabled">Mensalidade / manutenção</label>
-              <select id="cfgMonthlyEnabled" name="monthly_fee_enabled">
-                <option value="false">Desligada (R$ 0,00)</option>
-                <option value="true">Ativada</option>
-              </select>
-            </div>
-            <div class="af-field">
-              <label for="cfgMonthlyAmount">Valor mensalidade (R$) — se ativada</label>
-              <input type="number" step="0.01" min="0" id="cfgMonthlyAmount" name="monthly_fee_amount" value="0">
-            </div>
-            <div class="af-field full-span">
-              <button type="submit" class="abtn abtn-primary">Publicar Nova Versão dos Termos</button>
-            </div>
-          </form>
-        </div>
-        <div class="admin-card">
-          <h2>Histórico Imutável de Aceites</h2>
-          <div id="termsAcceptancesList"></div>
         </div>
       </section>
 
